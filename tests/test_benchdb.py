@@ -856,7 +856,7 @@ class RealDatabase(unittest.TestCase):
 
     def test_benchmark_rows_do_not_hang_on_a_price_list(self):
         price_pubs = {p["id"] for p in self.db["publications"] if p.get("kind") == "official_price_list"}
-        self.assertEqual(len(price_pubs), 20)
+        self.assertEqual(len(price_pubs), 21)
         self.assertTrue(all(o["publication_id"] not in price_pubs for o in self.db["observations"]))
         self.assertGreaterEqual(len(self.db["prices"]), 2480)
 
@@ -1043,6 +1043,15 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(one(model_id="gemini-4-neon", schedule="standard", component="input")["value"], 3)
         self.assertEqual(one(model_id="gemini-4-neon", schedule="priority", component="output")["value"], 27)
         self.assertEqual(one(model_id="gemini-4-neon", schedule="flex", component="cached_input")["value"], 0.075)
+        self.assertEqual(one(model_id="amazon-ergo", component="input", region="global")["value"], 1)
+        self.assertEqual(one(model_id="amazon-ergo", component="output", region="global")["value"], 3)
+        self.assertEqual(one(model_id="amazon-ergo", component="cached_input", region="global")["value"], 0.03)
+        self.assertEqual(one(model_id="amazon-ergo", component="cache_write", region="global")["value"], 1.25)
+        self.assertEqual(one(model_id="amazon-ergo", component="input", region="us")["value"], 1.1)
+        self.assertEqual(one(model_id="amazon-ergo", component="output", region="us")["value"], 3.3)
+        self.assertEqual(one(model_id="amazon-ergo", component="cached_input", region="us")["value"], 0.033)
+        self.assertEqual(one(model_id="amazon-ergo", component="cache_write", region="us")["value"], 1.375)
+        self.assertFalse([p for p in active if p["model_id"] == "amazon-ergo" and p["schedule"] != "standard"])
         self.assertFalse([p for p in active if p["model_id"] == "gemini-4-neon" and p["schedule"] == "free"])
         gone ={"mistral-large-4", "mistral-large-3", "mistral-medium-3-5"}
         self.assertFalse([p["id"] for p in active if p["model_id"] in gone])
@@ -1062,6 +1071,7 @@ class RealDatabase(unittest.TestCase):
                 "MiniMax": "minimax-m3-1-flash",
                 "Mistral AI": "mistral-large-4-1t-a52b",
                 "Tencent": "hy4",
+                "Amazon": "amazon-ergo",
             },
         )
 
@@ -1127,6 +1137,23 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual({o["conditions"].get("harness") for o in bolt_rows}, {"NeMo Gym"})
         # The card's Brevity Benchmark row is left out: no page defines that benchmark.
         self.assertFalse([b for b in self.db["benchmarks"] if "brevity" in b["id"]])
+        ergo = "publication-amazon-ergo"
+        self.assertEqual(one(ergo, "ai-swe--percent", "amazon-ergo"), 65.4)
+        self.assertEqual(one(ergo, "ultra-long-horizon--percent", "amazon-ergo"), 20.5)
+        self.assertEqual(one(ergo, "code-quality-rubric--score", "amazon-ergo"), 32.1)
+        self.assertEqual(one(ergo, "deepswe-pass-1--percent", "amazon-ergo"), 74.2)
+        self.assertEqual(one(ergo, "frontierswe-v2--percent", "amazon-ergo"), 31.5)
+        self.assertEqual(one(ergo, "terminal-bench-4-0--percent", "amazon-ergo"), 46.2)
+        self.assertEqual(one(ergo, "programbench-almost-resolved--percent", "amazon-ergo"), 23.5)
+        self.assertEqual(one(ergo, "terminal-bench-science-0-1--percent", "amazon-ergo"), 21.3)
+        self.assertEqual(one(ergo, "frontierml--score", "amazon-ergo"), 24.5)
+        self.assertEqual(one(ergo, "automationbench-aa--score", "amazon-ergo"), 70.0)
+        self.assertEqual(one(ergo, "gdpval-aa-1-0-weighted--score", "amazon-ergo"), 86.2)
+        self.assertEqual(one(ergo, "aa-briefcase-v1-1--elo", "amazon-ergo"), 1615)
+        ergo_rows = [o for o in self.db["observations"] if o["model_id"] == "amazon-ergo"]
+        self.assertEqual(len(ergo_rows), 12)
+        self.assertTrue(all(o["publication_id"] == ergo for o in ergo_rows))
+        self.assertFalse([o for o in ergo_rows if o["benchmark_id"] in ("deepswe-v1-0--percent", "deepswe-v1-1--percent", "programbench-almost-1--percent", "automationbench--percent")])
         muse ={m["id"]: m for m in self.db["models"] if m["id"] in ("muse-spark", "muse-spark-1-1")}
         self.assertEqual(muse["muse-spark-1-1"]["release_date"], "2026-07-09")
         self.assertIsNone(muse["muse-spark"]["release_date"])
