@@ -914,7 +914,7 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(len(rows), 13)
         latest = {m["id"] for m in self.db["models"] if m.get("latest")}
         # A score stays when a newer model of the developer takes the latest place (coverage).
-        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max"})
+        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash"})
         others = {(o["benchmark_id"], o["model_id"]) for o in self.db["observations"]
                   if o["status"] == "active" and o["publication_id"] != pub}
         self.assertFalse({(o["benchmark_id"], o["model_id"]) for o in rows} & others)
@@ -1051,6 +1051,9 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(one(model_id="amazon-ergo", component="output", region="us")["value"], 3.3)
         self.assertEqual(one(model_id="amazon-ergo", component="cached_input", region="us")["value"], 0.033)
         self.assertEqual(one(model_id="amazon-ergo", component="cache_write", region="us")["value"], 1.375)
+        self.assertEqual(one(model_id="minimax-m4", component="input")["value"], 0.8)
+        self.assertEqual(one(model_id="minimax-m4", component="output")["value"], 3.1)
+        self.assertEqual(one(model_id="minimax-m4", component="cached_input")["value"], 0.05)
         self.assertFalse([p for p in active if p["model_id"] == "amazon-ergo" and p["schedule"] != "standard"])
         self.assertFalse([p for p in active if p["model_id"] == "gemini-4-neon" and p["schedule"] == "free"])
         gone ={"mistral-large-4", "mistral-large-3", "mistral-medium-3-5"}
@@ -1068,7 +1071,7 @@ class RealDatabase(unittest.TestCase):
                 "Moonshot AI": "kimi-k3-1-pro",
                 "DeepSeek": "deepseek-v4-1-flash-1017",
                 "Z.ai": "glm-5-3",
-                "MiniMax": "minimax-m3-1-flash",
+                "MiniMax": "minimax-m4",
                 "Mistral AI": "mistral-large-4-1t-a52b",
                 "Tencent": "hy4",
                 "Amazon": "amazon-ergo",
