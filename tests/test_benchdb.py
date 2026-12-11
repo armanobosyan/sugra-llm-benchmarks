@@ -914,7 +914,7 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(len(rows), 13)
         latest = {m["id"] for m in self.db["models"] if m.get("latest")}
         # A score stays when a newer model of the developer takes the latest place (coverage).
-        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3"})
+        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3", "gpt-6-2-astra"})
         others = {(o["benchmark_id"], o["model_id"]) for o in self.db["observations"]
                   if o["status"] == "active" and o["publication_id"] != pub}
         self.assertFalse({(o["benchmark_id"], o["model_id"]) for o in rows} & others)
@@ -1064,7 +1064,7 @@ class RealDatabase(unittest.TestCase):
             latest,
             {
                 "Google": "gemini-4-carbon",
-                "OpenAI": "gpt-6-2-astra",
+                "OpenAI": "gpt-6-3-astra",
                 "Anthropic": "claude-fable-5-2",
                 "Alibaba": "qwen4-max",
                 "xAI": "grok-4-7",
