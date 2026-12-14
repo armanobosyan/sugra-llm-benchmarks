@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3.0",
-  "data_version": "2026121201",
-  "as_of": "2026-12-12",
+  "data_version": "2026121401",
+  "as_of": "2026-12-14",
   "taxonomy_note": "Sugra editorial taxonomy for navigating the collected catalog. It is not an international standard and not a claim that the whole industry has exactly 20 directions. One primary direction per family; overlaps are expressed by tags. A family is not a unit for comparing results: compare a specific test version and a compatible protocol.",
   "default_publication_id": "publication-google-gemini-4-argon",
   "comparison_policy": {
@@ -37598,7 +37598,7 @@
       "developer": "DeepSeek",
       "identity_scope": "named model; the card calls it \"a minor update to DeepSeek-V4.1-Flash\". The API name deepseek-flash is served by this checkpoint from 2026-10-17 (DeepSeek changelog and price page). Row-specific harness and dataset conditions are stored on observations",
       "release_date": "2026-10-17",
-      "latest": true,
+      "latest": false,
       "facts": {
         "context_window_tokens": {
           "value": 1000000,
@@ -39947,6 +39947,71 @@
           "notes": "The card prints 2B effective beside the 5B total."
         }
       }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "developer": "DeepSeek",
+      "identity_scope": "named model. The API name deepseek-flash is served by this checkpoint from 2026-12-14. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price. Row-specific harness notes are stored on observations.",
+      "release_date": "2026-12-14",
+      "latest": true,
+      "facts": {
+        "context_window_tokens": {
+          "value": 1000000,
+          "as_printed": "context_window 1M tokens",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+          "source_locator": "Minimal Inference table",
+          "checked_on": "2026-12-14"
+        },
+        "max_output_tokens": {
+          "value": 384000,
+          "as_printed": "MAXIMUM: 384K",
+          "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+          "source_locator": "Model Details table, MAX OUTPUT row, one cell spanning deepseek-flash (DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro (DeepSeek-V4-Pro-0813)",
+          "checked_on": "2026-12-14"
+        },
+        "input_modalities": {
+          "value": [
+            "text",
+            "image"
+          ],
+          "as_printed": "interleaved image content",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+          "source_locator": "Prompt Encoding; header pipeline tag image-text-to-text. The price page marks Vision for deepseek-flash.",
+          "checked_on": "2026-12-14"
+        },
+        "output_modalities": {
+          "value": [
+            "text"
+          ],
+          "as_printed": "pipeline_tag: image-text-to-text",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "source_locator": "Hugging Face repo metadata",
+          "checked_on": "2026-12-14"
+        },
+        "weights": {
+          "value": "open",
+          "as_printed": "This repository and the model weights are licensed under the MIT License",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+          "source_locator": "License section",
+          "checked_on": "2026-12-14"
+        },
+        "license": {
+          "value": "MIT",
+          "as_printed": "MIT License",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+          "source_locator": "License section; front matter license: mit",
+          "checked_on": "2026-12-14"
+        },
+        "total_parameters": {
+          "value": 748,
+          "as_printed": "552B backbone parameters",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md",
+          "source_locator": "Introduction and Architecture",
+          "checked_on": "2026-12-14",
+          "notes": "The 1214 card does not print a parameter count. It says the model builds on DeepSeek-V4.1-Flash. The total is that card's two parts: 552B backbone parameters and 196B Engram conditional memory. No active size is kept, because the parent card prints 8B / 16B without saying which applies when."
+        }
+      }
     }
   ],
   "publications": [
@@ -42159,6 +42224,19 @@
       "comparison_scope": "publisher_comparison",
       "methodology_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
       "coverage": "Facts from the summary table. The benchmark table's BF16 and Q4_K_M columns for this model and for Gemma 4 E2B, which is already in the catalog. Qwen3.5-2B is not in the catalog, so its column is left out. RoleBench Custom is its own row because the card says it is a win percentage against Gemma4-E4B-it. Rows the card excepts from reasoning mode are RoleBench Custom, EQ-Bench v3 and RULER (64K)."
+    },
+    {
+      "id": "publication-deepseek-v4-1-flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214 model card",
+      "publisher": "DeepSeek",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_id": "publication-deepseek-v4-1-flash-1214",
+      "published_at": "2026-12-14",
+      "checked_on": "2026-12-14",
+      "kind": "official_release_comparison",
+      "comparison_scope": "publisher_comparison",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "coverage": "The Introduction table's four public rows for the DS-V4.1-Flash-1214 column: Terminal-Bench 4.1, Terminal-Bench Science 0.1, SWE-sweep and OSWorld V2.1. The footnote says those coding-agent scores used the Claude Code harness; that note is stored on the three coding rows, not on OSWorld. Left out: THU-ResearchMath, a private 65-problem set with no public definition; the other five model columns; the Pareto chart, which prints no numbers; the sampling table."
     }
   ],
   "observations": [
@@ -524529,6 +524607,134 @@
       "status": "active",
       "comparison_scope": "publisher_comparison",
       "supersedes": null
+    },
+    {
+      "id": "obs-f68461db7c758b2fac97",
+      "benchmark_id": "terminal-bench-4-1--percent",
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-v4-1-flash-1214",
+      "value": 61.1,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "DS-V4.1-Flash-1214",
+        "benchmark_label_as_published": "Terminal-Bench 4.1",
+        "setup_as_reported": "The card prints a bare number without a percent sign and no metric in the label.",
+        "model_setup_as_reported": "Introduction table of the model card. Recommended sampling parameters on the card: temperature 1.0, top_p 1.0, context window 1M tokens, max_tokens at least 256K. The footnote says coding-agent scores for this column used the Claude Code harness.",
+        "reasoning_effort": null,
+        "harness": "Claude Code",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_locator": "Introduction, the comparison table (first table of the card), column DS-V4.1-Flash-1214",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checked_on": "2026-12-14",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-7935a25ef4be70c1098e",
+      "benchmark_id": "terminal-bench-science-0-1--percent",
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-v4-1-flash-1214",
+      "value": 46.5,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "DS-V4.1-Flash-1214",
+        "benchmark_label_as_published": "Terminal-Bench Science 0.1",
+        "setup_as_reported": "The card prints a bare number without a percent sign and no metric in the label.",
+        "model_setup_as_reported": "Introduction table of the model card. Recommended sampling parameters on the card: temperature 1.0, top_p 1.0, context window 1M tokens, max_tokens at least 256K. The footnote says coding-agent scores for this column used the Claude Code harness.",
+        "reasoning_effort": null,
+        "harness": "Claude Code",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_locator": "Introduction, the comparison table (first table of the card), column DS-V4.1-Flash-1214",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checked_on": "2026-12-14",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-146fd1d2f000cd2b3769",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-v4-1-flash-1214",
+      "value": 13.1,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "DS-V4.1-Flash-1214",
+        "benchmark_label_as_published": "SWE-sweep",
+        "setup_as_reported": "The card prints a bare number without a percent sign and no metric in the label.",
+        "model_setup_as_reported": "Introduction table of the model card. Recommended sampling parameters on the card: temperature 1.0, top_p 1.0, context window 1M tokens, max_tokens at least 256K. The footnote says coding-agent scores for this column used the Claude Code harness.",
+        "reasoning_effort": null,
+        "harness": "Claude Code",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_locator": "Introduction, the comparison table (first table of the card), column DS-V4.1-Flash-1214",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checked_on": "2026-12-14",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-4bf3731b3d945f877361",
+      "benchmark_id": "osworld-2-1--percent",
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-v4-1-flash-1214",
+      "value": 83.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "DS-V4.1-Flash-1214",
+        "benchmark_label_as_published": "OSWorld V2.1",
+        "setup_as_reported": "The card prints a bare number without a percent sign and no metric in the label.",
+        "model_setup_as_reported": "Introduction table of the model card. The coding-agent footnote is not applied to this row. Recommended sampling parameters on the card: temperature 1.0, top_p 1.0, context window 1M tokens, max_tokens at least 256K.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_locator": "Introduction, the comparison table (first table of the card), column DS-V4.1-Flash-1214",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checked_on": "2026-12-14",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
     }
   ],
   "change_log": [
@@ -525401,6 +525607,12 @@
       "reviewer": "Sugra research preparation",
       "reason": "Muse Ember 1.1, Hy4 flash and Nemotron 3.5 Bolt E2B. Ember 1.1 facts and prices come from the Meta docs, and the evaluation table from the research post. Hy4 flash facts and the WorkIndex caption come from its model card; the card prints no release day. Bolt E2B facts and the benchmark table come from its model card, including the Gemma 4 E2B columns. Latest stays on Hy4. Ember 1.1 and Bolt E2B are not flagships. Image charts, the Hy4 flash base few-shot table, Qwen3.5-2B, yuan and minutes are left out. The Brevity Benchmark row is left out: the card names it and no page defines the task.",
       "added_observations": 133
+    },
+    {
+      "at": "2026-12-14",
+      "reviewer": "Sugra research preparation",
+      "reason": "DeepSeek-V4.1-Flash-1214. Facts come from its model card and the current price page, which maps deepseek-flash to this checkpoint. The four public rows of the card's comparison table are stored for this column. THU-ResearchMath is left out: the card calls it a private 65-problem set and no page defines the task. The other columns and the Pareto chart are left out. Latest moves off DeepSeek-V4.1-Flash-1017.",
+      "added_observations": 4
     }
   ],
   "prices": [
@@ -584719,6 +584931,138 @@
       "status": "active",
       "note": "Standard rate after the free period. The page prints no long-context rate for Muse Ember 1.1.",
       "id": "price-muse-ember-1-1-output-standard-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "cached_input",
+      "value": 0.003,
+      "unit": "usd_per_million_tokens",
+      "schedule": "off_peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-cached-input-off-peak-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "cached_input",
+      "value": 0.006,
+      "unit": "usd_per_million_tokens",
+      "schedule": "peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-cached-input-peak-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "input",
+      "value": 0.15,
+      "unit": "usd_per_million_tokens",
+      "schedule": "off_peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-input-off-peak-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "input",
+      "value": 0.3,
+      "unit": "usd_per_million_tokens",
+      "schedule": "peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-input-peak-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "output",
+      "value": 0.6,
+      "unit": "usd_per_million_tokens",
+      "schedule": "off_peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-output-off-peak-any-list"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-api-pricing",
+      "component": "output",
+      "value": 1.2,
+      "unit": "usd_per_million_tokens",
+      "schedule": "peak",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": "2026-12-14",
+      "valid_until": null,
+      "checked_on": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source_locator": "Pricing table, row deepseek-flash",
+      "status": "active",
+      "note": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday, excluding Chinese public holidays. Other hours, including weekends and Chinese public holidays, are off-peak. The page maps the API name deepseek-flash to DeepSeek-V4.1-Flash-1214 and says pricing is unchanged. The legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are served by it at the Flash price.",
+      "id": "price-deepseek-v4-1-flash-1214-output-peak-any-list"
     }
   ],
   "router_prices": [
