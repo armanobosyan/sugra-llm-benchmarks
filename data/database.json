@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3.0",
-  "data_version": "2026121401",
-  "as_of": "2026-12-14",
+  "data_version": "2026121501",
+  "as_of": "2026-12-15",
   "taxonomy_note": "Sugra editorial taxonomy for navigating the collected catalog. It is not an international standard and not a claim that the whole industry has exactly 20 directions. One primary direction per family; overlaps are expressed by tags. A family is not a unit for comparing results: compare a specific test version and a compatible protocol.",
   "default_publication_id": "publication-google-gemini-4-argon",
   "comparison_policy": {
@@ -42232,11 +42232,11 @@
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "source_id": "publication-deepseek-v4-1-flash-1214",
       "published_at": "2026-12-14",
-      "checked_on": "2026-12-14",
+      "checked_on": "2026-12-15",
       "kind": "official_release_comparison",
       "comparison_scope": "publisher_comparison",
       "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "coverage": "The Introduction table's four public rows for the DS-V4.1-Flash-1214 column: Terminal-Bench 4.1, Terminal-Bench Science 0.1, SWE-sweep and OSWorld V2.1. The footnote says those coding-agent scores used the Claude Code harness; that note is stored on the three coding rows, not on OSWorld. Left out: THU-ResearchMath, a private 65-problem set with no public definition; the other five model columns; the Pareto chart, which prints no numbers; the sampling table."
+      "coverage": "The Introduction table's four public rows for the DS-V4.1-Flash-1214 column: Terminal-Bench 4.1, Terminal-Bench Science 0.1, SWE-sweep and OSWorld V2.1, which the footnote marks as the official offline subset of 82 tasks. The footnote says those coding-agent scores used the Claude Code harness; that note is stored on the three coding rows, not on OSWorld. Left out: THU-ResearchMath, a private 65-problem set with no public definition; the other five model columns; the Pareto chart, which prints no numbers; the sampling table."
     }
   ],
   "observations": [
@@ -524732,9 +524732,41 @@
       "checked_on": "2026-12-14",
       "evidence_type": "official_publication_checked",
       "review_status": "source_checked",
-      "status": "active",
+      "status": "superseded",
       "comparison_scope": "publisher_comparison",
       "supersedes": null
+    },
+    {
+      "id": "obs-644b252d341c520c94d4",
+      "benchmark_id": "osworld-2-1-offline-subset--percent",
+      "model_id": "deepseek-v4-1-flash-1214",
+      "publication_id": "publication-deepseek-v4-1-flash-1214",
+      "value": 83.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "DS-V4.1-Flash-1214",
+        "benchmark_label_as_published": "OSWorld V2.1",
+        "setup_as_reported": "The card marks this cell with a star. The footnote says starred OSWorld V2.1 scores are the official offline subset of 82 tasks, with no internet access.",
+        "model_setup_as_reported": "Introduction table of the model card, column DS-V4.1-Flash-1214. The coding-agent footnote is not applied to this row.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source_locator": "Introduction, the comparison table, column DS-V4.1-Flash-1214, starred OSWorld V2.1 cell",
+      "methodology_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "checked_on": "2026-12-15",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": "obs-4bf3731b3d945f877361"
     }
   ],
   "change_log": [
@@ -525613,6 +525645,12 @@
       "reviewer": "Sugra research preparation",
       "reason": "DeepSeek-V4.1-Flash-1214. Facts come from its model card and the current price page, which maps deepseek-flash to this checkpoint. The four public rows of the card's comparison table are stored for this column. THU-ResearchMath is left out: the card calls it a private 65-problem set and no page defines the task. The other columns and the Pareto chart are left out. Latest moves off DeepSeek-V4.1-Flash-1017.",
       "added_observations": 4
+    },
+    {
+      "at": "2026-12-15",
+      "reviewer": "Sugra research preparation",
+      "reason": "The DeepSeek-V4.1-Flash-1214 card now marks its OSWorld V2.1 cell as the official offline subset of 82 tasks. The 83.3 row on the full OSWorld v2.1 test is superseded. The replacement is on the offline subset. No new benchmark was added. THU-ResearchMath stays out.",
+      "added_observations": 1
     }
   ],
   "prices": [
