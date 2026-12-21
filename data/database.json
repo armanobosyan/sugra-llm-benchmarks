@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3.0",
-  "data_version": "2026122201",
+  "data_version": "2026122202",
   "as_of": "2026-12-22",
   "taxonomy_note": "Sugra editorial taxonomy for navigating the collected catalog. It is not an international standard and not a claim that the whole industry has exactly 20 directions. One primary direction per family; overlaps are expressed by tags. A family is not a unit for comparing results: compare a specific test version and a compatible protocol.",
   "default_publication_id": "publication-google-gemini-4-argon",
@@ -25677,6 +25677,20 @@
       "definition_status": "source_label_preserved",
       "cross_publication_equivalence": "not_established",
       "unit_denominator": null
+    },
+    {
+      "id": "gray-swan-ipi-2-0--percent",
+      "family_id": "gray-swan-ipi",
+      "category_id": "safety-alignment",
+      "name": "Gray Swan IPI 2.0",
+      "version": "2.0",
+      "version_label": "Gray Swan IPI 2.0",
+      "metric_label": "Gray Swan IPI 2.0 attack success rate after k attempts",
+      "unit": "percent",
+      "higher_is_better": false,
+      "definition_status": "source_label_preserved",
+      "cross_publication_equivalence": "not_established",
+      "unit_denominator": null
     }
   ],
   "models": [
@@ -40414,8 +40428,54 @@
       "name": "Gemini Helium",
       "developer": "Google",
       "identity_scope": "named model; row-specific effort, harness and fallback are stored on observations",
-      "release_date": null,
-      "latest": false
+      "release_date": "2026-12-18",
+      "latest": false,
+      "facts": {
+        "context_window_tokens": {
+          "value": 1048576,
+          "as_printed": "1,048,576",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "source_locator": "Model page, Token limits, Context window (unified input and output token limit)",
+          "checked_on": "2026-12-22"
+        },
+        "max_output_tokens": {
+          "value": 65536,
+          "as_printed": "65,536 (default per request) / up to 1,048,576 (shared across the unified 1M-token context window)",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "source_locator": "Model page, Token limits, Max output",
+          "checked_on": "2026-12-22",
+          "notes": "The default maximum per request. The model card prints up to 128K default synchronous output tokens instead."
+        },
+        "input_modalities": {
+          "value": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "as_printed": "Text, Image, Video, Audio, and Documents (PDF, Office, OpenDocument)",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "source_locator": "Model page, Supported data types, Inputs",
+          "checked_on": "2026-12-22"
+        },
+        "output_modalities": {
+          "value": [
+            "text"
+          ],
+          "as_printed": "Text",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "source_locator": "Model page, Supported data types, Output",
+          "checked_on": "2026-12-22"
+        },
+        "weights": {
+          "value": "closed",
+          "as_printed": "Stable: gemini-helium",
+          "source_url": "https://aistudio.google.com/docs/models/gemini-helium",
+          "source_locator": "Model page, Versions",
+          "checked_on": "2026-12-22"
+        }
+      }
     }
   ],
   "publications": [
@@ -41583,11 +41643,11 @@
       "url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_id": "publication-google-gemini-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-22",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://ai.google.dev/gemini-api/docs/pricing",
-      "coverage": "Text, image and Veo rates transcribed, including introductory windows, context bands, batch, flex, priority, contributor and the free tier where the page prints Free of charge. Storage is the per-million-tokens-per-hour line. Left out: live, transcribe, TTS, audio, Lyria, tools, agents, grounding, and per-image equivalents printed beside a token rate. Read again 2026-11-12: Gemini 4 Hydrogen added; Gemini 4 Carbon now on the list with its introductory prices until 2026-11-30 and list prices from 2026-12-01, not on the free tier. Read again 2026-11-19: Gemini 4 Neon added, not on the free tier."
+      "coverage": "Text, image and Veo rates transcribed, including introductory windows, context bands, batch, flex, priority, contributor and the free tier where the page prints Free of charge. Storage is the per-million-tokens-per-hour line. Left out: live, transcribe, TTS, audio, Lyria, tools, agents, grounding, and per-image equivalents printed beside a token rate. Read again 2026-11-12: Gemini 4 Hydrogen added; Gemini 4 Carbon now on the list with its introductory prices until 2026-11-30 and list prices from 2026-12-01, not on the free tier. Read again 2026-11-19: Gemini 4 Neon added, not on the free tier. Read again 2026-12-22 (the page is now served at aistudio.google.com/docs/pricing): Gemini Helium added with its free tier; contributor rows added for Gemini 4 Carbon and Gemini 4 Neon, the only models that still print that tier; Gemini 3.5 Flash-Lite batch cached input is now 0.015. 130 rows the page no longer prints are withdrawn, among them every row of Gemini 4 Argon, Gemini 2.5 Pro and Gemini 2.5 Flash, whose requests Google now routes to newer models."
     },
     {
       "id": "publication-xai-api-pricing",
@@ -42159,7 +42219,7 @@
       "kind": "official_release_comparison",
       "comparison_scope": "publisher_comparison",
       "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-4-carbon",
-      "coverage": "Every cell of the performance comparison table: 17 rows and five model columns (Gemini 4 Carbon, Gemini 4 Argon, GPT-6 Astra, Claude Opus 5.5, Claude Fable 5.1); a dash means the page prints no value. Where each row's numbers come from (self-computed, a public leaderboard or Artificial Analysis) is stored from the methodology page."
+      "coverage": "Every cell of the performance comparison table: 17 rows and five model columns (Gemini 4 Carbon, Gemini 4 Argon, GPT-6 Astra, Claude Opus 5.5, Claude Fable 5.1); a dash means the page prints no value. Where each row's numbers come from (self-computed, a public leaderboard or Artificial Analysis) is stored from the methodology page. Read again 2026-12-22: the page now prints 72.0% for Gemini 4 Carbon on RiemannBench and a dash for Gemini 4 Argon on SWE-sweep. The Gemini 4 Carbon model card still prints 80.0% and 4.3%, and the Surge leaderboard named as the RiemannBench source lists Gemini 4 Carbon at 80%, so both rows stay as first read."
     },
     {
       "id": "publication-google-gemini-4-carbon-blog",
@@ -42667,6 +42727,32 @@
       "comparison_scope": "publisher_comparison",
       "methodology_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
       "coverage": "Transcribed: Table 8.1.A, Table 8.14.2.A (Harvey LAB 2.0 with cost per test) and the printed numbers in the prose of sections 8.3 to 8.20. A prose value that repeats a table cell at the same effort is not stored twice. The CVE Rediscovery score in the Fable 5.2 column is stored under Claude Mythos 5.2. Left out: every figure-only value (AECI and WANDR among them), agent-team scores, the redrawn-chart Chartography check and the runs with filtered answers, leak-adjusted OSWorld changes, MathArena's own leaderboard values quoted in section 8.8, ranges with no effort level attached, score differences printed without the score, and the risk, alignment, model welfare and safeguards sections."
+    },
+    {
+      "id": "publication-google-gemini-helium",
+      "name": "Gemini Helium",
+      "publisher": "Google",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_id": "publication-google-gemini-helium",
+      "published_at": null,
+      "checked_on": "2026-12-22",
+      "kind": "official_release_comparison",
+      "comparison_scope": "publisher_comparison",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "coverage": "Every cell of the evaluation table on the Gemini Helium model card: 11 rows and four model columns (Gemini Helium, Gemini 4 Hydrogen, GPT-6.1 Terra, Claude Sonnet 5.5); a dash means the card prints no value (GPT-6.1 Terra and Claude Sonnet 5.5 on SWE-sweep with Antigravity CLI). SWE-sweep prints two rows, mini-SWE and Antigravity CLI, stored as two readings with the harness named. Where each row's numbers come from is stored from the methodology page. Left out: the safety table. The card prints a month and no day."
+    },
+    {
+      "id": "publication-google-gemini-helium-blog",
+      "name": "Introducing Gemini Helium",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_id": "publication-google-gemini-helium-blog",
+      "published_at": "2026-12-18",
+      "checked_on": "2026-12-22",
+      "kind": "official_blog",
+      "comparison_scope": "publisher_comparison",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "coverage": "Figures printed in the text that the evaluation table does not carry: Agent Arena Index, the WebDev leaderboard of Code Arena, and the Gray Swan Indirect Prompt Injection Benchmark 2.0 at 15 attempts, each for Gemini Helium and Gemini 4 Hydrogen. Left out: figures that repeat the table; the cost charts, which print no point values; AA-Briefcase (1,753), printed without a version; TrustyWebBench v1.8 and other internal evaluations without a public definition; the biological red-teaming refusal rates; the Agent Arena median cost per task; ranges for unnamed competitors."
     }
   ],
   "observations": [
@@ -538253,6 +538339,1542 @@
       "status": "active",
       "comparison_scope": "publisher_comparison",
       "supersedes": null
+    },
+    {
+      "id": "obs-bd62cf485e36677b71de",
+      "benchmark_id": "artificial-analysis-intelligence-index-v5-1--score",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 55,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "AA Index v5.1",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis Intelligence Index v5.1. The launch post puts Helium's 55 at its xhigh thinking level.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Artificial Analysis.",
+        "reasoning_effort": "xhigh",
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AA Index v5.1",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-059b236ec2c8459787da",
+      "benchmark_id": "artificial-analysis-intelligence-index-v5-1--score",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 50,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "AA Index v5.1",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis Intelligence Index v5.1. The launch post puts Helium's 55 at its xhigh thinking level.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Artificial Analysis.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AA Index v5.1",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-5034037ac3493addfebd",
+      "benchmark_id": "artificial-analysis-intelligence-index-v5-1--score",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 47,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "AA Index v5.1",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis Intelligence Index v5.1. The launch post puts Helium's 55 at its xhigh thinking level.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AA Index v5.1",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-df034f0a1c274593bffd",
+      "benchmark_id": "artificial-analysis-intelligence-index-v5-1--score",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 52,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "AA Index v5.1",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis Intelligence Index v5.1. The launch post puts Helium's 55 at its xhigh thinking level.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AA Index v5.1",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-02a5f6bf78b54ec42888",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 9.1,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "SWE-sweep (mini-SWE)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward across 100 tasks, mini-swe-agent harness. The launch post puts the two Gemini values at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, single attempt per task.",
+        "reasoning_effort": "xhigh",
+        "harness": "mini-swe-agent",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "single attempt per task",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (mini-SWE)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-c26c437dd0d66051ab86",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 5.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "SWE-sweep (mini-SWE)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward across 100 tasks, mini-swe-agent harness. The launch post puts the two Gemini values at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Official public leaderboard, maximum effort.",
+        "reasoning_effort": "xhigh",
+        "harness": "mini-swe-agent",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (mini-SWE)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-56bbec5911f935d69737",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 6.2,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "SWE-sweep (mini-SWE)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward across 100 tasks, mini-swe-agent harness. The launch post puts the two Gemini values at xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Official public leaderboard, maximum effort.",
+        "reasoning_effort": "max",
+        "harness": "mini-swe-agent",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (mini-SWE)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-304a2de4213214bfdc21",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 6.1,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "SWE-sweep (mini-SWE)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward across 100 tasks, mini-swe-agent harness. The launch post puts the two Gemini values at xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Official public leaderboard, maximum effort.",
+        "reasoning_effort": "max",
+        "harness": "mini-swe-agent",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (mini-SWE)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-8996401b8fb017cdbea3",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 18.9,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "SWE-sweep (Antigravity CLI)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward with the public Google Antigravity CLI harness. The launch post puts the comparison at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": "xhigh",
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (Antigravity CLI)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-2bfc1e00a88ad94eed38",
+      "benchmark_id": "swe-sweep--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 13.5,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "SWE-sweep (Antigravity CLI)",
+        "setup_as_reported": "Methodology page, as of December 2026. Subtask-weighted reward with the public Google Antigravity CLI harness. The launch post puts the comparison at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": "xhigh",
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; SWE-sweep (Antigravity CLI)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-b78340e98a339ddfcca0",
+      "benchmark_id": "terminal-bench-4-1-cheating-adjusted--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 60.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Terminal-Bench 4.1 (Cheating adjusted)",
+        "setup_as_reported": "Methodology page, as of December 2026. Cheating-adjusted accuracy: trials the leaderboard judge disqualified for reward hacking score 0.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, averaged over 5 attempts per task.",
+        "reasoning_effort": null,
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 attempts per task, averaged",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench 4.1 (Cheating adjusted)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-a686ec52c84ba184c882",
+      "benchmark_id": "terminal-bench-4-1-cheating-adjusted--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 59.7,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Terminal-Bench 4.1 (Cheating adjusted)",
+        "setup_as_reported": "Methodology page, as of December 2026. Cheating-adjusted accuracy: trials the leaderboard judge disqualified for reward hacking score 0.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, averaged over 5 attempts per task.",
+        "reasoning_effort": null,
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 attempts per task, averaged",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench 4.1 (Cheating adjusted)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-f7ee0a87880f67a2caa3",
+      "benchmark_id": "terminal-bench-4-1-cheating-adjusted--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 53.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "Terminal-Bench 4.1 (Cheating adjusted)",
+        "setup_as_reported": "Methodology page, as of December 2026. Cheating-adjusted accuracy: trials the leaderboard judge disqualified for reward hacking score 0.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Official public leaderboard (Codex).",
+        "reasoning_effort": null,
+        "harness": "Codex",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench 4.1 (Cheating adjusted)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-76102095dc45c9a4abd0",
+      "benchmark_id": "terminal-bench-4-1-cheating-adjusted--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 63.9,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "Terminal-Bench 4.1 (Cheating adjusted)",
+        "setup_as_reported": "Methodology page, as of December 2026. Cheating-adjusted accuracy: trials the leaderboard judge disqualified for reward hacking score 0.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Official public leaderboard (Claude Code).",
+        "reasoning_effort": null,
+        "harness": "Claude Code",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench 4.1 (Cheating adjusted)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-cb216764a6bbbb061b7b",
+      "benchmark_id": "agents-last-exam-v1-1--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 74.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Agents' Last Exam v1.1 (ALE Claw)",
+        "setup_as_reported": "Methodology page, as of December 2026. Averaged rubric score across the 122-task v1.1 benchmark, default ALE-Claw harness, 5-hour window; all models self-computed by Google. High thinking for Hydrogen and xhigh for GPT-6.1 Terra and Claude Sonnet 5.5 outperformed their maximum settings; Google could not complete a Sonnet 5.5 run at max effort with the 128k output limit.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": null,
+        "harness": "ALE-Claw",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Agents' Last Exam v1.1 (ALE Claw)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-01a50aedab029af9c5ab",
+      "benchmark_id": "agents-last-exam-v1-1--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 67.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Agents' Last Exam v1.1 (ALE Claw)",
+        "setup_as_reported": "Methodology page, as of December 2026. Averaged rubric score across the 122-task v1.1 benchmark, default ALE-Claw harness, 5-hour window; all models self-computed by Google. High thinking for Hydrogen and xhigh for GPT-6.1 Terra and Claude Sonnet 5.5 outperformed their maximum settings; Google could not complete a Sonnet 5.5 run at max effort with the 128k output limit.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": "high",
+        "harness": "ALE-Claw",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Agents' Last Exam v1.1 (ALE Claw)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-98c28de04cba511ef885",
+      "benchmark_id": "agents-last-exam-v1-1--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 65.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "Agents' Last Exam v1.1 (ALE Claw)",
+        "setup_as_reported": "Methodology page, as of December 2026. Averaged rubric score across the 122-task v1.1 benchmark, default ALE-Claw harness, 5-hour window; all models self-computed by Google. High thinking for Hydrogen and xhigh for GPT-6.1 Terra and Claude Sonnet 5.5 outperformed their maximum settings; Google could not complete a Sonnet 5.5 run at max effort with the 128k output limit.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google.",
+        "reasoning_effort": "xhigh",
+        "harness": "ALE-Claw",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Agents' Last Exam v1.1 (ALE Claw)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-9e5124e25a9de2e286d9",
+      "benchmark_id": "agents-last-exam-v1-1--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 68.8,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "Agents' Last Exam v1.1 (ALE Claw)",
+        "setup_as_reported": "Methodology page, as of December 2026. Averaged rubric score across the 122-task v1.1 benchmark, default ALE-Claw harness, 5-hour window; all models self-computed by Google. High thinking for Hydrogen and xhigh for GPT-6.1 Terra and Claude Sonnet 5.5 outperformed their maximum settings; Google could not complete a Sonnet 5.5 run at max effort with the 128k output limit.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google.",
+        "reasoning_effort": "xhigh",
+        "harness": "ALE-Claw",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Agents' Last Exam v1.1 (ALE Claw)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-3d35fa9ba740c6191f44",
+      "benchmark_id": "automationbench-1-5--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 52.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "AutomationBench v1.5 (Pass^5)",
+        "setup_as_reported": "Methodology page, as of December 2026. Pass^5: share of 100 tasks that pass all 5 trials. From Zapier's official AutomationBench v1.5.3 public leaderboard.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Zapier's public leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 trials per task, all must pass",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AutomationBench v1.5 (Pass^5)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-9a1b59aebc2ce597890b",
+      "benchmark_id": "automationbench-1-5--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 44.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "AutomationBench v1.5 (Pass^5)",
+        "setup_as_reported": "Methodology page, as of December 2026. Pass^5: share of 100 tasks that pass all 5 trials. From Zapier's official AutomationBench v1.5.3 public leaderboard.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Zapier's public leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 trials per task, all must pass",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AutomationBench v1.5 (Pass^5)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-33613ce4b28fc5975402",
+      "benchmark_id": "automationbench-1-5--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 24.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "AutomationBench v1.5 (Pass^5)",
+        "setup_as_reported": "Methodology page, as of December 2026. Pass^5: share of 100 tasks that pass all 5 trials. From Zapier's official AutomationBench v1.5.3 public leaderboard.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Zapier's public leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 trials per task, all must pass",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AutomationBench v1.5 (Pass^5)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-756e3ac68566a68c0341",
+      "benchmark_id": "automationbench-1-5--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 35.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "AutomationBench v1.5 (Pass^5)",
+        "setup_as_reported": "Methodology page, as of December 2026. Pass^5: share of 100 tasks that pass all 5 trials. From Zapier's official AutomationBench v1.5.3 public leaderboard.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Zapier's public leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "5 trials per task, all must pass",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; AutomationBench v1.5 (Pass^5)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-35ad2da518f3c9038981",
+      "benchmark_id": "mka-climb-wsr-accuracy--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 53.8,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "MKA (Climb WSR)",
+        "setup_as_reported": "Methodology page, as of December 2026. Multimodal Knowledge Agent, weighted satisfaction rate.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; MKA (Climb WSR)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-8e1c27a30dc73201d26f",
+      "benchmark_id": "mka-climb-wsr-accuracy--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 53.4,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "MKA (Climb WSR)",
+        "setup_as_reported": "Methodology page, as of December 2026. Multimodal Knowledge Agent, weighted satisfaction rate.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; MKA (Climb WSR)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-561407aa19894ad51cf1",
+      "benchmark_id": "mka-climb-wsr-accuracy--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 43.8,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "MKA (Climb WSR)",
+        "setup_as_reported": "Methodology page, as of December 2026. Multimodal Knowledge Agent, weighted satisfaction rate.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; MKA (Climb WSR)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-4b6fba78750e058b824a",
+      "benchmark_id": "mka-climb-wsr-accuracy--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 52.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "MKA (Climb WSR)",
+        "setup_as_reported": "Methodology page, as of December 2026. Multimodal Knowledge Agent, weighted satisfaction rate.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; MKA (Climb WSR)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-5d613e9ae8428cab83a2",
+      "benchmark_id": "video-mme-v2--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 64.6,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Video-MME-v2 (Group score)",
+        "setup_as_reported": "Methodology page, as of December 2026. Group score, no tools; all models self-computed by Google. The Gemini models get video and audio; GPT-6.1 Terra and Claude Sonnet 5.5 get visual frames only, because of API limitations. Hydrogen is at high thinking, which outperformed xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, video and audio inputs.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": "none",
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Video-MME-v2 (Group score)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-53db179e2e195d93180a",
+      "benchmark_id": "video-mme-v2--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 64.1,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Video-MME-v2 (Group score)",
+        "setup_as_reported": "Methodology page, as of December 2026. Group score, no tools; all models self-computed by Google. The Gemini models get video and audio; GPT-6.1 Terra and Claude Sonnet 5.5 get visual frames only, because of API limitations. Hydrogen is at high thinking, which outperformed xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, video and audio inputs.",
+        "reasoning_effort": "high",
+        "harness": null,
+        "tools": "none",
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Video-MME-v2 (Group score)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-302070cba6d0bd77dd68",
+      "benchmark_id": "video-mme-v2--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 56.7,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "Video-MME-v2 (Group score)",
+        "setup_as_reported": "Methodology page, as of December 2026. Group score, no tools; all models self-computed by Google. The Gemini models get video and audio; GPT-6.1 Terra and Claude Sonnet 5.5 get visual frames only, because of API limitations. Hydrogen is at high thinking, which outperformed xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google, visual frames only.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": "none",
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Video-MME-v2 (Group score)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-3349698f3f673e030fe2",
+      "benchmark_id": "video-mme-v2--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 49.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "Video-MME-v2 (Group score)",
+        "setup_as_reported": "Methodology page, as of December 2026. Group score, no tools; all models self-computed by Google. The Gemini models get video and audio; GPT-6.1 Terra and Claude Sonnet 5.5 get visual frames only, because of API limitations. Hydrogen is at high thinking, which outperformed xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google, visual frames only.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": "none",
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Video-MME-v2 (Group score)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-f37d32e394abb1ae104c",
+      "benchmark_id": "graphwalks-256k-1m-bfs-f1--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 86.8,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "GraphWalks (256k to 1M, BFS (F1))",
+        "setup_as_reported": "Methodology page, as of December 2026. BFS F1 on the 200 GraphWalks problems with context between 256k and 1M tokens; all models self-computed by Google. Claude Sonnet 5.5 is at high effort, which scored higher than max.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; GraphWalks (256k to 1M, BFS (F1))",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-51835687a36108edf2dc",
+      "benchmark_id": "graphwalks-256k-1m-bfs-f1--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 58.5,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "GraphWalks (256k to 1M, BFS (F1))",
+        "setup_as_reported": "Methodology page, as of December 2026. BFS F1 on the 200 GraphWalks problems with context between 256k and 1M tokens; all models self-computed by Google. Claude Sonnet 5.5 is at high effort, which scored higher than max.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; GraphWalks (256k to 1M, BFS (F1))",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-f42cc43230f33bab12f3",
+      "benchmark_id": "graphwalks-256k-1m-bfs-f1--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 76.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "GraphWalks (256k to 1M, BFS (F1))",
+        "setup_as_reported": "Methodology page, as of December 2026. BFS F1 on the 200 GraphWalks problems with context between 256k and 1M tokens; all models self-computed by Google. Claude Sonnet 5.5 is at high effort, which scored higher than max.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; GraphWalks (256k to 1M, BFS (F1))",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-a275ecc9b48efead839e",
+      "benchmark_id": "graphwalks-256k-1m-bfs-f1--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 77.9,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "GraphWalks (256k to 1M, BFS (F1))",
+        "setup_as_reported": "Methodology page, as of December 2026. BFS F1 on the 200 GraphWalks problems with context between 256k and 1M tokens; all models self-computed by Google. Claude Sonnet 5.5 is at high effort, which scored higher than max.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Self-computed by Google.",
+        "reasoning_effort": "high",
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; GraphWalks (256k to 1M, BFS (F1))",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-359ad198796922e8c0be",
+      "benchmark_id": "terminal-bench-science-0-1--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 61.0,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Terminal-Bench Science 0.1 (Native harness)",
+        "setup_as_reported": "Methodology page, as of December 2026. Average reward, each model in its native harness.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, averaged over 3 attempts per task.",
+        "reasoning_effort": null,
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "3 attempts per task, averaged",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench Science 0.1 (Native harness)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-354c2ab22dc9837f37ad",
+      "benchmark_id": "terminal-bench-science-0-1--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 52.9,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Terminal-Bench Science 0.1 (Native harness)",
+        "setup_as_reported": "Methodology page, as of December 2026. Average reward, each model in its native harness.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Self-computed by Google, averaged over 3 attempts per task.",
+        "reasoning_effort": null,
+        "harness": "Antigravity CLI",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "3 attempts per task, averaged",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench Science 0.1 (Native harness)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-b9e9d9a84415cd4e57a4",
+      "benchmark_id": "terminal-bench-science-0-1--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 58.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "Terminal-Bench Science 0.1 (Native harness)",
+        "setup_as_reported": "Methodology page, as of December 2026. Average reward, each model in its native harness.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: OpenAI release blog.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench Science 0.1 (Native harness)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-a5a5032fea3ec07acace",
+      "benchmark_id": "terminal-bench-science-0-1--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 59.9,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "Terminal-Bench Science 0.1 (Native harness)",
+        "setup_as_reported": "Methodology page, as of December 2026. Average reward, each model in its native harness.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Claude Sonnet 5.5 system card (Claude Code).",
+        "reasoning_effort": null,
+        "harness": "Claude Code",
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; Terminal-Bench Science 0.1 (Native harness)",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-b3df3dd092628b66ab41",
+      "benchmark_id": "hle-diamond-no-tools--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 64.7,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "HLE-Diamond",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis leaderboard. The launch post puts Helium's 64.7% at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": "xhigh",
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; HLE-Diamond",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-c4b69fda7de0b864c0f0",
+      "benchmark_id": "hle-diamond-no-tools--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 58.8,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "HLE-Diamond",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis leaderboard. The launch post puts Helium's 64.7% at xhigh.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; HLE-Diamond",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-538af43ab12c4a061cc0",
+      "benchmark_id": "hle-diamond-no-tools--percent",
+      "model_id": "gpt-6-1-terra",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 47.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "GPT-6.1 Terra",
+        "benchmark_label_as_published": "HLE-Diamond",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis leaderboard. The launch post puts Helium's 64.7% at xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; HLE-Diamond",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-2c52e2be7d78d37e4448",
+      "benchmark_id": "hle-diamond-no-tools--percent",
+      "model_id": "claude-sonnet-5-5",
+      "publication_id": "publication-google-gemini-helium",
+      "value": 53.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Claude Sonnet 5.5",
+        "benchmark_label_as_published": "HLE-Diamond",
+        "setup_as_reported": "Methodology page, as of December 2026. Sourced from the Artificial Analysis leaderboard. The launch post puts Helium's 64.7% at xhigh.",
+        "model_setup_as_reported": "Provider's self-reported number or official public leaderboard, highest-scoring reasoning setting available, unless the row says otherwise. Row: Artificial Analysis leaderboard.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "source_locator": "Evaluation results table; HLE-Diamond",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-afe3f48e14a7f76e6e52",
+      "benchmark_id": "agent-arena-index--score",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 1284,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Arena's Agent Arena Index",
+        "setup_as_reported": "Launch post text: Helium outperforms Hydrogen at xhigh, 1,284 vs. 1,265.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": "xhigh",
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Better cost and performance across thinking levels'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-2f2fe61552dd63a587f1",
+      "benchmark_id": "agent-arena-index--score",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 1265,
+      "unit": "score",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Arena's Agent Arena Index",
+        "setup_as_reported": "Launch post text: Helium outperforms Hydrogen at xhigh, 1,284 vs. 1,265.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": "xhigh",
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Better cost and performance across thinking levels'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-1d11b4491e39457758db",
+      "benchmark_id": "code-arena--elo",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 1755,
+      "unit": "elo",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Arena's Code Arena: WebDev leaderboard",
+        "setup_as_reported": "Launch post text: Helium climbs 56 points over Hydrogen, 1,755 vs. 1,699.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Fast, disciplined coding and subagent execution'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-9b778143cf82fb28b6df",
+      "benchmark_id": "code-arena--elo",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 1699,
+      "unit": "elo",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Arena's Code Arena: WebDev leaderboard",
+        "setup_as_reported": "Launch post text: Helium climbs 56 points over Hydrogen, 1,755 vs. 1,699.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": null,
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Fast, disciplined coding and subagent execution'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-1250abbfed0112d7549e",
+      "benchmark_id": "gray-swan-ipi-2-0--percent",
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 1.3,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Helium",
+        "benchmark_label_as_published": "Gray Swan's updated Indirect Prompt Injection Benchmark 2.0",
+        "setup_as_reported": "Launch post text: attack success over 15 prompt injection attempts, lower is better. The post says 2.0 uses stronger, more varied attacks than the previous version, so it is kept apart from the earlier test.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "15 attempts",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Designed for safe, dependable execution at scale'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
+    },
+    {
+      "id": "obs-ed158a61c940e762b6a6",
+      "benchmark_id": "gray-swan-ipi-2-0--percent",
+      "model_id": "gemini-4-hydrogen",
+      "publication_id": "publication-google-gemini-helium-blog",
+      "value": 3.7,
+      "unit": "percent",
+      "unit_denominator": null,
+      "conditions": {
+        "model_label_as_published": "Gemini Hydrogen",
+        "benchmark_label_as_published": "Gray Swan's updated Indirect Prompt Injection Benchmark 2.0",
+        "setup_as_reported": "Launch post text: attack success over 15 prompt injection attempts, lower is better. The post says 2.0 uses stronger, more varied attacks than the previous version, so it is kept apart from the earlier test.",
+        "model_setup_as_reported": "Gemini API, highest-scoring thinking level unless the row says otherwise; pass@1 except where noted; safety filters on.",
+        "reasoning_effort": null,
+        "harness": null,
+        "tools": null,
+        "fallback_policy": null,
+        "attempt_budget": "15 attempts",
+        "context_tokens": null,
+        "dataset_revision": null,
+        "protocol_equivalence": "not_established"
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source_locator": "Section 'Designed for safe, dependable execution at scale'",
+      "methodology_url": "https://deepmind.google/models/evals-methodology/gemini-helium",
+      "checked_on": "2026-12-22",
+      "evidence_type": "official_publication_checked",
+      "review_status": "source_checked",
+      "status": "active",
+      "comparison_scope": "publisher_comparison",
+      "supersedes": null
     }
   ],
   "change_log": [
@@ -539143,6 +540765,12 @@
       "reviewer": "Sugra research preparation",
       "reason": "Claude Opus 5.6 and Claude Sonnet 5.6, released 2026-12-21. Facts come from the two model pages and prices from the Anthropic price page, with fast mode for Opus 5.6 only. Scores come from the launch post's tables and from section 8 of the joint system card. New versions get their own benchmarks: Artificial Analysis Intelligence Index v5.1, Harvey LAB 2.0, AutomationBench 1.5, ArXivMath November 2026 and CVE Rediscovery on the November 2026 advisories. Latest stays on Claude Fable 5.2. Gemini Helium enters by name only, for the cells Anthropic prints; its own page has not been read.",
       "added_observations": 408
+    },
+    {
+      "at": "2026-12-22",
+      "reviewer": "Sugra research preparation",
+      "reason": "Gemini Helium, released 2026-12-18, read on Google's own pages: facts from the model page, prices from the Gemini API price page, 42 scores from the model card's evaluation table and 6 from the launch post. The Gray Swan prompt injection benchmark 2.0 is kept apart from the earlier version. Latest stays on Gemini 4 Carbon. The Gemini 4 Neon and Gemini 4 Hydrogen tables were read again and match; two cells of the Gemini 4 Carbon table differ between Google's pages and stay as the model card prints them. 130 Google price rows the price page no longer prints are withdrawn and one is replaced.",
+      "added_observations": 48
     }
   ],
   "prices": [
@@ -559615,8 +561243,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-standard-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-standard-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559636,8 +561265,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-standard-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-standard-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559657,8 +561287,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-standard-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-standard-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559678,8 +561309,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-standard-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-standard-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559699,8 +561331,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-standard-any-promotional-until-2026-11-30"
     },
     {
@@ -559721,8 +561353,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon standard",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-standard-any-list-from-2026-12-01"
     },
     {
@@ -559743,8 +561375,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-batch-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-batch-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559764,8 +561397,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-batch-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-batch-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559785,8 +561419,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-batch-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-batch-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559806,8 +561441,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-batch-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-batch-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559827,8 +561463,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-batch-any-promotional-until-2026-11-30"
     },
     {
@@ -559849,8 +561485,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon batch",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-batch-any-list-from-2026-12-01"
     },
     {
@@ -559871,8 +561507,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-flex-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-flex-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559892,8 +561529,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-flex-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-flex-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559913,8 +561551,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-flex-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-flex-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559934,8 +561573,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-flex-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-flex-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -559955,8 +561595,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-flex-any-promotional-until-2026-11-30"
     },
     {
@@ -559977,8 +561617,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon flex",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-flex-any-list-from-2026-12-01"
     },
     {
@@ -559999,8 +561639,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-priority-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-priority-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -560020,8 +561661,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "id": "price-gemini-4-argon-input-priority-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-input-priority-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -560041,8 +561683,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-priority-any-promotional-until-2026-11-30"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-priority-any-promotional-until-2026-11-30",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -560062,8 +561705,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "id": "price-gemini-4-argon-output-priority-any-list-from-2026-12-01"
+      "status": "withdrawn",
+      "id": "price-gemini-4-argon-output-priority-any-list-from-2026-12-01",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-4-argon",
@@ -560083,8 +561727,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-priority-any-promotional-until-2026-11-30"
     },
     {
@@ -560105,8 +561749,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon priority",
-      "status": "active",
-      "note": "Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-priority-any-list-from-2026-12-01"
     },
     {
@@ -560127,8 +561771,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-input-contributor-any-promotional-until-2026-11-30"
     },
     {
@@ -560149,8 +561793,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-input-contributor-any-list-from-2026-12-01"
     },
     {
@@ -560171,8 +561815,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-output-contributor-any-promotional-until-2026-11-30"
     },
     {
@@ -560193,8 +561837,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-output-contributor-any-list-from-2026-12-01"
     },
     {
@@ -560215,8 +561859,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-contributor-any-promotional-until-2026-11-30"
     },
     {
@@ -560237,8 +561881,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Argon contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-argon-cached-input-contributor-any-list-from-2026-12-01"
     },
     {
@@ -561085,8 +562729,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-input-contributor-any-promotional-until-2026-12-31"
     },
     {
@@ -561107,8 +562751,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-input-contributor-any-list-from-2027-01-01"
     },
     {
@@ -561129,8 +562773,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-output-contributor-any-promotional-until-2026-12-31"
     },
     {
@@ -561151,8 +562795,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-output-contributor-any-list-from-2027-01-01"
     },
     {
@@ -561173,8 +562817,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-cached-input-contributor-any-promotional-until-2026-12-31"
     },
     {
@@ -561195,8 +562839,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-cached-input-contributor-any-list-from-2027-01-01"
     },
     {
@@ -561217,8 +562861,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-storage-contributor-any-promotional-until-2026-12-31"
     },
     {
@@ -561239,8 +562883,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.8 Flash contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-8-flash-storage-contributor-any-list-from-2027-01-01"
     },
     {
@@ -562171,7 +563815,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.5 Flash-Lite batch",
-      "status": "active",
+      "status": "superseded",
       "id": "price-gemini-3-5-flash-lite-cached-input-batch-any-list"
     },
     {
@@ -562383,8 +564027,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.5 Flash-Lite contributor",
-      "status": "active",
-      "note": "Printed as one price for more than one modality. Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-5-flash-lite-input-contributor-any-list"
     },
     {
@@ -562405,8 +564049,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.5 Flash-Lite contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-5-flash-lite-output-contributor-any-list"
     },
     {
@@ -562427,8 +564071,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.5 Flash-Lite contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-5-flash-lite-cached-input-contributor-any-list"
     },
     {
@@ -562449,8 +564093,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.5 Flash-Lite contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-5-flash-lite-storage-contributor-any-list"
     },
     {
@@ -562859,8 +564503,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash standard",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-omni-1-1-flash-input-standard-any-list"
     },
     {
@@ -562881,8 +564525,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash standard",
-      "status": "active",
-      "id": "price-gemini-omni-1-1-flash-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-omni-1-1-flash-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-omni-1-1-flash",
@@ -562902,8 +564547,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash standard",
-      "status": "active",
-      "id": "price-gemini-omni-1-1-flash-output-standard-any-list-video"
+      "status": "withdrawn",
+      "id": "price-gemini-omni-1-1-flash-output-standard-any-list-video",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-omni-flash-preview",
@@ -562923,8 +564569,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash Preview standard",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-omni-flash-preview-input-standard-any-list"
     },
     {
@@ -562945,8 +564591,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash Preview standard",
-      "status": "active",
-      "id": "price-gemini-omni-flash-preview-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-omni-flash-preview-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-omni-flash-preview",
@@ -562966,8 +564613,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini Omni Flash Preview standard",
-      "status": "active",
-      "id": "price-gemini-omni-flash-preview-output-standard-any-list-video"
+      "status": "withdrawn",
+      "id": "price-gemini-omni-flash-preview-output-standard-any-list-video",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-1-pro-preview",
@@ -564163,8 +565811,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-input-contributor-short-list"
     },
     {
@@ -564185,8 +565833,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-input-contributor-short-list"
     },
     {
@@ -564207,8 +565855,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-input-contributor-long-list"
     },
     {
@@ -564229,8 +565877,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-input-contributor-long-list"
     },
     {
@@ -564251,8 +565899,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-output-contributor-short-list"
     },
     {
@@ -564273,8 +565921,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-output-contributor-short-list"
     },
     {
@@ -564295,8 +565943,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-output-contributor-long-list"
     },
     {
@@ -564317,8 +565965,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-output-contributor-long-list"
     },
     {
@@ -564339,8 +565987,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-cached-input-contributor-short-list"
     },
     {
@@ -564361,8 +566009,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-cached-input-contributor-short-list"
     },
     {
@@ -564383,8 +566031,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-cached-input-contributor-long-list"
     },
     {
@@ -564405,8 +566053,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-cached-input-contributor-long-list"
     },
     {
@@ -564427,8 +566075,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-storage-contributor-any-list"
     },
     {
@@ -564449,8 +566097,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Pro Preview contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-pro-preview-customtools-storage-contributor-any-list"
     },
     {
@@ -564663,8 +566311,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Flash Image (Nano Banana 2) batch",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-1-flash-image-input-batch-any-list"
     },
     {
@@ -564685,8 +566333,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Flash Image (Nano Banana 2) batch",
-      "status": "active",
-      "id": "price-gemini-3-1-flash-image-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-1-flash-image-output-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-1-flash-image",
@@ -564706,8 +566355,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3.1 Flash Image (Nano Banana 2) batch",
-      "status": "active",
-      "id": "price-gemini-3-1-flash-image-output-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gemini-3-1-flash-image-output-batch-any-list-image",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-1-flash-lite-image",
@@ -565329,8 +566979,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) batch",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-input-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-pro-image",
@@ -565350,8 +567001,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) batch",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-output-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-pro-image",
@@ -565371,8 +567023,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) flex",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-input-flex-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-pro-image",
@@ -565392,8 +567045,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) flex",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-output-flex-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-pro-image",
@@ -565413,8 +567067,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) priority",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-3-pro-image-input-priority-any-list"
     },
     {
@@ -565435,8 +567089,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) priority",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-output-priority-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-output-priority-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-3-pro-image",
@@ -565456,8 +567111,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 3 Pro Image (Nano Banana Pro) priority",
-      "status": "active",
-      "id": "price-gemini-3-pro-image-output-priority-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gemini-3-pro-image-output-priority-any-list-image",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565477,8 +567133,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro free tier",
-      "status": "active",
-      "note": "printed as Free of charge",
+      "status": "withdrawn",
+      "note": "printed as Free of charge No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-pro-input-free-any-list"
     },
     {
@@ -565499,8 +567155,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-standard-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-standard-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565520,8 +567177,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-standard-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-standard-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565541,8 +567199,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro free tier",
-      "status": "active",
-      "note": "printed as Free of charge",
+      "status": "withdrawn",
+      "note": "printed as Free of charge No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-pro-output-free-any-list"
     },
     {
@@ -565563,8 +567221,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-standard-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-standard-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565584,8 +567243,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-standard-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-standard-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565605,8 +567265,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-standard-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-standard-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565626,8 +567287,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-standard-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-standard-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565647,8 +567309,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro standard",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-storage-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-storage-standard-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565668,8 +567331,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-batch-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-batch-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565689,8 +567353,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-batch-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-batch-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565710,8 +567375,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-batch-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-batch-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565731,8 +567397,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-batch-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-batch-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565752,8 +567419,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-batch-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-batch-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565773,8 +567441,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-batch-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-batch-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565794,8 +567463,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro batch",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-storage-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-storage-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565815,8 +567485,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-flex-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-flex-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565836,8 +567507,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-flex-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-flex-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565857,8 +567529,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-flex-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-flex-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565878,8 +567551,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-flex-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-flex-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565899,8 +567573,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-flex-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-flex-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565920,8 +567595,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-flex-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-flex-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565941,8 +567617,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro flex",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-storage-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-storage-flex-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565962,8 +567639,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-priority-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-priority-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -565983,8 +567661,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-input-priority-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-input-priority-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -566004,8 +567683,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-priority-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-priority-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -566025,8 +567705,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-output-priority-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-output-priority-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -566046,8 +567727,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-priority-short-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-priority-short-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -566067,8 +567749,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-cached-input-priority-long-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-cached-input-priority-long-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-pro",
@@ -566088,8 +567771,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Pro priority",
-      "status": "active",
-      "id": "price-gemini-2-5-pro-storage-priority-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-pro-storage-priority-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566109,8 +567793,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash free tier",
-      "status": "active",
-      "note": "printed as Free of charge",
+      "status": "withdrawn",
+      "note": "printed as Free of charge No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-input-free-any-list"
     },
     {
@@ -566131,8 +567815,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash standard",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-input-standard-any-list"
     },
     {
@@ -566153,8 +567837,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash free tier",
-      "status": "active",
-      "note": "printed as Free of charge",
+      "status": "withdrawn",
+      "note": "printed as Free of charge No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-output-free-any-list"
     },
     {
@@ -566175,8 +567859,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash standard",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566196,8 +567881,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash standard",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-cached-input-standard-any-list"
     },
     {
@@ -566218,8 +567903,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash standard",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-storage-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-storage-standard-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566239,8 +567925,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash batch",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-input-batch-any-list"
     },
     {
@@ -566261,8 +567947,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash batch",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-output-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566282,8 +567969,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash batch",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-cached-input-batch-any-list"
     },
     {
@@ -566304,8 +567991,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash batch",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-storage-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-storage-batch-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566325,8 +568013,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash flex",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-input-flex-any-list"
     },
     {
@@ -566347,8 +568035,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash flex",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-output-flex-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566368,8 +568057,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash flex",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-cached-input-flex-any-list"
     },
     {
@@ -566390,8 +568079,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash flex",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-storage-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-storage-flex-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566411,8 +568101,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash priority",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-input-priority-any-list"
     },
     {
@@ -566433,8 +568123,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash priority",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-output-priority-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-output-priority-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash",
@@ -566454,8 +568145,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash priority",
-      "status": "active",
-      "note": "Printed as one price for more than one modality.",
+      "status": "withdrawn",
+      "note": "Printed as one price for more than one modality. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-2-5-flash-cached-input-priority-any-list"
     },
     {
@@ -566476,8 +568167,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 2.5 Flash priority",
-      "status": "active",
-      "id": "price-gemini-2-5-flash-storage-priority-any-list"
+      "status": "withdrawn",
+      "id": "price-gemini-2-5-flash-storage-priority-any-list",
+      "note": "No longer on the price page read 2026-12-22."
     },
     {
       "model_id": "gemini-2-5-flash-lite",
@@ -567057,8 +568749,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-generate-preview-generation-standard-any-list-meter-720p-1080p-video"
     },
     {
@@ -567079,8 +568771,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-generate-preview-generation-standard-any-list-meter-4k-video"
     },
     {
@@ -567101,8 +568793,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-fast-generate-preview-generation-standard-any-list-meter-720p-video"
     },
     {
@@ -567123,8 +568815,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-fast-generate-preview-generation-standard-any-list-meter-1080p-video"
     },
     {
@@ -567145,8 +568837,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-fast-generate-preview-generation-standard-any-list-meter-4k-video"
     },
     {
@@ -567167,8 +568859,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-lite-generate-preview-generation-standard-any-list-meter-720p-video"
     },
     {
@@ -567189,8 +568881,8 @@
       "checked_on": "2026-10-15",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Veo 3.1 table",
-      "status": "active",
-      "note": "with audio",
+      "status": "withdrawn",
+      "note": "with audio No longer on the price page read 2026-12-22.",
       "id": "price-veo-3-1-lite-generate-preview-generation-standard-any-list-meter-1080p-video"
     },
     {
@@ -595838,8 +597530,8 @@
       "checked_on": "2026-11-12",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Hydrogen contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-hydrogen-input-contributor-any-list"
     },
     {
@@ -595860,8 +597552,8 @@
       "checked_on": "2026-11-12",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Hydrogen contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-hydrogen-output-contributor-any-list"
     },
     {
@@ -595882,8 +597574,8 @@
       "checked_on": "2026-11-12",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_locator": "Gemini 4 Hydrogen contributor",
-      "status": "active",
-      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported.",
+      "status": "withdrawn",
+      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported. No longer on the price page read 2026-12-22.",
       "id": "price-gemini-4-hydrogen-cached-input-contributor-any-list"
     },
     {
@@ -598931,6 +600623,482 @@
       "source_locator": "Batch processing table",
       "status": "active",
       "id": "price-claude-sonnet-5-6-output-batch-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 1.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium standard",
+      "status": "active",
+      "id": "price-gemini-helium-input-standard-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 7.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium standard",
+      "status": "active",
+      "id": "price-gemini-helium-output-standard-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.075,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium standard",
+      "status": "active",
+      "note": "Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-helium-cached-input-standard-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 0.75,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium batch",
+      "status": "active",
+      "id": "price-gemini-helium-input-batch-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 3.75,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium batch",
+      "status": "active",
+      "id": "price-gemini-helium-output-batch-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.0375,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium batch",
+      "status": "active",
+      "note": "Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-helium-cached-input-batch-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 0.75,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium flex",
+      "status": "active",
+      "id": "price-gemini-helium-input-flex-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 3.75,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium flex",
+      "status": "active",
+      "id": "price-gemini-helium-output-flex-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.0375,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium flex",
+      "status": "active",
+      "note": "Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-helium-cached-input-flex-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 2.7,
+      "unit": "usd_per_million_tokens",
+      "schedule": "priority",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium priority",
+      "status": "active",
+      "id": "price-gemini-helium-input-priority-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 13.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "priority",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium priority",
+      "status": "active",
+      "id": "price-gemini-helium-output-priority-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.135,
+      "unit": "usd_per_million_tokens",
+      "schedule": "priority",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium priority",
+      "status": "active",
+      "note": "Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-helium-cached-input-priority-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 0,
+      "unit": "usd_per_million_tokens",
+      "schedule": "free",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium free tier",
+      "status": "active",
+      "note": "printed as Free of charge",
+      "id": "price-gemini-helium-input-free-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 0,
+      "unit": "usd_per_million_tokens",
+      "schedule": "free",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium free tier",
+      "status": "active",
+      "note": "printed as Free of charge",
+      "id": "price-gemini-helium-output-free-any-list"
+    },
+    {
+      "model_id": "gemini-helium",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0,
+      "unit": "usd_per_million_tokens",
+      "schedule": "free",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Helium free tier",
+      "status": "active",
+      "note": "printed as Free of charge",
+      "id": "price-gemini-helium-cached-input-free-any-list"
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 2,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Carbon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only.",
+      "id": "price-gemini-4-carbon-input-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 10,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Carbon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only.",
+      "id": "price-gemini-4-carbon-output-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-4-carbon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.1,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Carbon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-4-carbon-cached-input-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "input",
+      "value": 1.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Neon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only.",
+      "id": "price-gemini-4-neon-input-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "output",
+      "value": 7.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Neon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only.",
+      "id": "price-gemini-4-neon-output-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-4-neon",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.075,
+      "unit": "usd_per_million_tokens",
+      "schedule": "contributor",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini Neon contributor",
+      "status": "active",
+      "note": "Contributor tier is invite-only. Implicit caching only. Explicit caching is not supported.",
+      "id": "price-gemini-4-neon-cached-input-contributor-any-list"
+    },
+    {
+      "model_id": "gemini-3-5-flash-lite",
+      "publication_id": "publication-google-gemini-api-pricing",
+      "component": "cached_input",
+      "value": 0.015,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-22",
+      "source_url": "https://aistudio.google.com/docs/pricing",
+      "source_locator": "Gemini 3.5 Flash-Lite batch",
+      "status": "active",
+      "note": "The page printed 0.02 on 2026-10-15.",
+      "id": "price-gemini-3-5-flash-lite-cached-input-batch-any-list-read-2026-12-22"
     }
   ],
   "router_prices": [
