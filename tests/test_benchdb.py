@@ -836,6 +836,41 @@ class RealDatabase(unittest.TestCase):
         self.assertFalse(neon.get("latest"))
         self.assertEqual(neon["release_date"], "2026-11-18")
 
+    def test_gemini_helium_card_and_launch_post(self):
+        def rows(publication_id):
+            return [o for o in self.db["observations"] if o["publication_id"] == publication_id and o["status"] == "active"]
+
+        table = rows("publication-google-gemini-helium")
+        self.assertEqual(len(table), 42)
+        sweep = sorted(
+            (o["conditions"]["harness"], o["model_id"], o["value"])
+            for o in table
+            if o["benchmark_id"] == "swe-sweep--percent" and o["model_id"].startswith("gemini")
+        )
+        self.assertEqual(sweep, [
+            ("Antigravity CLI", "gemini-4-hydrogen", 13.5), ("Antigravity CLI", "gemini-helium", 18.9),
+            ("mini-swe-agent", "gemini-4-hydrogen", 5.3), ("mini-swe-agent", "gemini-helium", 9.1),
+        ])
+        value = {(o["benchmark_id"], o["model_id"]): o["value"] for o in table}
+        self.assertEqual(value[("graphwalks-256k-1m-bfs-f1--percent", "gemini-helium")], 86.8)
+        self.assertEqual(value[("hle-diamond-no-tools--percent", "claude-sonnet-5-5")], 53.3)
+        post = {(o["benchmark_id"], o["model_id"]): o["value"] for o in rows("publication-google-gemini-helium-blog")}
+        self.assertEqual(len(post), 6)
+        # Version 2.0 uses other attacks, so it never shares a row with the earlier test.
+        self.assertEqual(post[("gray-swan-ipi-2-0--percent", "gemini-helium")], 1.3)
+        helium = next(m for m in self.db["models"] if m["id"] == "gemini-helium")
+        self.assertFalse(helium.get("latest"))
+        self.assertEqual(helium["release_date"], "2026-12-18")
+
+    def test_google_price_rows_follow_the_page(self):
+        google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
+        active = [p for p in google if p["status"] == "active"]
+        # Read 2026-12-22: only two models still print a contributor tier.
+        self.assertEqual({p["model_id"] for p in active if p["schedule"] == "contributor"}, {"gemini-4-carbon", "gemini-4-neon"})
+        self.assertEqual(sum(p["model_id"] == "gemini-helium" for p in active), 15)
+        for model_id in ("gemini-4-argon", "gemini-2-5-pro", "gemini-2-5-flash"):
+            self.assertEqual({p["status"] for p in google if p["model_id"] == model_id}, {"withdrawn"}, model_id)
+
     def test_astra_terminal_bench_is_kept_per_publication(self):
         rows = [
             (o["publication_id"], o["value"])
@@ -998,7 +1033,7 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(one(model_id="gpt-5-4", schedule="batch", context_band="short", component="cached_input")["value"], 0.13)
         self.assertEqual(one(model_id="claude-fable-5-1", schedule="standard", component="cached_input")["value"], 0.25)
         self.assertEqual(one(model_id="grok-4-7", schedule="fast", context_band="short", component="input")["value"], 4)
-        self.assertEqual(one(model_id="gemini-4-argon", schedule="standard", component="input", offer="promotional", valid_until="2026-11-30")["value"], 2)
+        self.assertEqual(one(model_id="gemini-helium", schedule="priority", component="input")["value"], 2.7)
         self.assertEqual(one(model_id="gemini-3-8-flash", schedule="standard", component="storage", offer="promotional", valid_until="2026-12-31")["value"], 0.5)
         self.assertEqual(one(model_id="kimi-k3", component="input", publication_id="publication-moonshot-kimi-api-pricing")["unit"], "cny_per_million_tokens")
         self.assertEqual(one(model_id="kimi-k3", component="input", publication_id="publication-moonshot-kimi-api-pricing-international")["value"], 3)
