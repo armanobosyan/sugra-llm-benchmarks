@@ -862,6 +862,43 @@ class RealDatabase(unittest.TestCase):
         self.assertFalse(helium.get("latest"))
         self.assertEqual(helium["release_date"], "2026-12-18")
 
+    def test_december_models_and_their_publications(self):
+        active = [o["publication_id"] for o in self.db["observations"] if o["status"] == "active"]
+        for publication_id, count in {
+            "publication-moonshot-kimi-k3-2-flash": 138,
+            "publication-openai-gpt-6-2-cyber": 24,
+            "publication-openai-gpt-6-2-cyber-system-card": 13,
+            "publication-meta-muse-glimmer-1-5-model-card": 151,
+            "publication-mistral-5-flash-model-card": 68,
+            "publication-mistral-5-nano-model-card": 60,
+        }.items():
+            self.assertEqual(active.count(publication_id), count, publication_id)
+        dates = {m["id"]: m["release_date"] for m in self.db["models"]}
+        self.assertEqual(dates["kimi-k3-2-flash"], "2026-12-22")
+        self.assertEqual(dates["gpt-6-2-cyber"], "2026-12-21")
+        self.assertEqual(dates["muse-glimmer-1-5-30b"], "2026-12-18")
+        self.assertEqual(dates["mistral-5-flash"], "2026-12-17")
+        self.assertEqual(dates["mistral-5-nano"], "2026-12-17")
+        # The launch post and the system card print different values for the earlier model, so both stay.
+        binary = {(o["publication_id"], o["model_id"]): o["value"] for o in self.db["observations"]
+                  if o["benchmark_id"] == "binary-exploitbench--percent"}
+        self.assertEqual(binary[("publication-openai-gpt-6-2-cyber", "gpt-6-cyber")], 26.7)
+        self.assertEqual(binary[("publication-openai-gpt-6-2-cyber-system-card", "gpt-6-cyber")], 21.7)
+
+    def test_vibe_code_bench_1_1_1_scores_are_their_own_test(self):
+        rows = [o for o in self.db["observations"] if o["publication_id"] == "publication-vals-ai-vibe-code-bench-1-1-1"]
+        self.assertEqual({o["benchmark_id"] for o in rows},
+                         {"vibe-code-bench-1-1-cost-per-test--usd", "vibe-code-bench-v1-1-1--percent"})
+        self.assertEqual({o["conditions"]["harness"] for o in rows}, {"OpenHands"})
+        cost = {o["model_id"]: o["value"] for o in rows if o["unit"] == "usd"}
+        score = {o["model_id"]: o["value"] for o in rows if o["unit"] == "percent"}
+        # The applications are the ones built for v1.1, graded again: one cost row, two score rows.
+        self.assertEqual((len(score), len(cost)), (39, 14))
+        # MiniMax's own report prints its score, so it is not stored twice.
+        self.assertNotIn("minimax-m4", score)
+        self.assertEqual((score["mistral-5-nano"], cost["mistral-5-nano"]), (72.9, 0.73))
+        self.assertEqual((score["muse-glimmer-1-5-30b"], cost["muse-glimmer-1-5-30b"]), (61.09, 0.2))
+
     def test_google_price_rows_follow_the_page(self):
         google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
         active = [p for p in google if p["status"] == "active"]
@@ -891,17 +928,18 @@ class RealDatabase(unittest.TestCase):
 
     def test_benchmark_rows_do_not_hang_on_a_price_list(self):
         price_pubs = {p["id"] for p in self.db["publications"] if p.get("kind") == "official_price_list"}
-        self.assertEqual(len(price_pubs), 21)
+        self.assertEqual(len(price_pubs), 22)
         self.assertTrue(all(o["publication_id"] not in price_pubs for o in self.db["observations"]))
         self.assertGreaterEqual(len(self.db["prices"]), 2480)
 
     def test_vals_cost_per_task_is_one_setup(self):
         every = [o for o in self.db["observations"] if o["benchmark_id"] == "vibe-code-bench-1-1-cost-per-test--usd"]
         rows = [o for o in every if o["status"] == "active"]
-        self.assertEqual(len(rows), 94)
-        self.assertEqual(len({o["model_id"] for o in rows}), 94)
+        self.assertEqual(len(rows), 108)
+        self.assertEqual(len({o["model_id"] for o in rows}), 108)
         self.assertEqual({o["conditions"]["harness"] for o in every}, {"OpenHands"})
-        self.assertEqual({o["publication_id"] for o in every}, {"publication-vals-ai-vibe-code-bench-1-1"})
+        self.assertEqual({o["publication_id"] for o in every},
+                         {"publication-vals-ai-vibe-code-bench-1-1", "publication-vals-ai-vibe-code-bench-1-1-1"})
         value = {o["model_id"]: o["value"] for o in rows}
         self.assertEqual(value["gpt-6-1-terra"], 6.0)
         self.assertEqual(value["claude-sonnet-5-5"], 19.73)
@@ -972,8 +1010,12 @@ class RealDatabase(unittest.TestCase):
         pub = "publication-epoch-ai-benchmarking-hub"
         rows = [o for o in self.db["observations"] if o["publication_id"] == pub]
         # 33 values for developers' latest models until 2026-11-22, then 288 for every catalog model (coverage).
-        self.assertEqual(len(rows), 321)
-        self.assertEqual(len({o["model_id"] for o in rows}), 107)
+        # 2026-12-23: 55 more, and one value the hub changed.
+        self.assertEqual(len(rows), 377)
+        self.assertEqual(len({o["model_id"] for o in rows}), 123)
+        flash = {o["status"]: o["value"] for o in rows if o["model_id"] == "deepseek-v4-1-flash-1017"
+                 and o["benchmark_id"] == "frontiermath-tier-4-v2--percent"}
+        self.assertEqual(flash, {"superseded": 46.3, "active": 43.9})
         self.assertEqual({o["benchmark_id"] for o in rows}, {
             "gpqa-diamond--percent", "frontiermath-tier-1-3-v2--percent",
             "frontiermath-tier-4-v2--percent", "simpleqa-verified--percent",
@@ -1015,6 +1057,10 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual([run[("frontiermath-tier-1-3-v2--percent", "o3", e)]["value"] for e in ("high", "medium", "low")], [33.3, 29.8, 19.3])
         self.assertEqual(run[("simpleqa-verified--percent", "claude-sonnet-4-5", "extended thinking, 59K")]["value"], 30.7)
         self.assertEqual(run[("simpleqa-verified--percent", "claude-sonnet-4-5", "no extended thinking")]["value"], 23.7)
+        # Read 2026-12-23.
+        self.assertEqual(value[("frontiermath-tier-4-v2--percent", "gpt-6-3-astra")], 100.0)
+        self.assertEqual(value[("simpleqa-verified--percent", "claude-opus-5-6")], 89.1)
+        self.assertEqual(value[("gpqa-diamond--percent", "mistral-5-flash")], 93.6)
         # Left out: the GPT-5.5 Pro pre-release run, and runs whose leaderboard label repeats another run's.
         self.assertNotIn(("gpqa-diamond--percent", "gpt-5-5-pro"), value)
         self.assertNotIn(("frontiermath-tier-1-3-v2--percent", "gpt-5-mini", "low"), run)
@@ -1189,9 +1235,9 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(one(ergo, "automationbench-aa--score", "amazon-ergo"), 70.0)
         self.assertEqual(one(ergo, "gdpval-aa-1-0-weighted--score", "amazon-ergo"), 86.2)
         self.assertEqual(one(ergo, "aa-briefcase-v1-1--elo", "amazon-ergo"), 1615)
-        ergo_rows = [o for o in self.db["observations"] if o["model_id"] == "amazon-ergo"]
+        # Other pages print this model too; these are the rows of its own page.
+        ergo_rows = [o for o in self.db["observations"] if o["publication_id"] == ergo and o["model_id"] == "amazon-ergo"]
         self.assertEqual(len(ergo_rows), 12)
-        self.assertTrue(all(o["publication_id"] == ergo for o in ergo_rows))
         self.assertFalse([o for o in ergo_rows if o["benchmark_id"] in ("deepswe-v1-0--percent", "deepswe-v1-1--percent", "programbench-almost-1--percent", "automationbench--percent")])
         muse ={m["id"]: m for m in self.db["models"] if m["id"] in ("muse-spark", "muse-spark-1-1")}
         self.assertEqual(muse["muse-spark-1-1"]["release_date"], "2026-07-09")
