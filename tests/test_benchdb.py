@@ -899,6 +899,26 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual((score["mistral-5-nano"], cost["mistral-5-nano"]), (72.9, 0.73))
         self.assertEqual((score["muse-glimmer-1-5-30b"], cost["muse-glimmer-1-5-30b"]), (61.09, 0.2))
 
+    def test_partner_only_models_and_hy4_1_flash(self):
+        active = [o for o in self.db["observations"] if o["status"] == "active"]
+        count = {}
+        for o in active:
+            count[o["publication_id"]] = count.get(o["publication_id"], 0) + 1
+        self.assertEqual(count["publication-openai-gpt-ada"], 23)
+        self.assertEqual(count["publication-openai-gpt-ada-system-card"], 144)
+        self.assertEqual(count["publication-google-gemini-titanium"], 66)
+        self.assertEqual(count["publication-google-gemini-titanium-safety-report"], 5)
+        self.assertEqual(count["publication-tencent-hy4-1-flash"], 1)
+        dates = {m["id"]: m["release_date"] for m in self.db["models"]}
+        self.assertEqual((dates["gpt-ada"], dates["gemini-titanium"], dates["hy4-1-flash"]), ("2026-12-21", "2026-12-16", None))
+        prices = {(p["model_id"], p["component"]): p["value"] for p in self.db["prices"]}
+        self.assertEqual((prices[("gemini-titanium", "input")], prices[("gemini-titanium", "output")]), (6, 30))
+        self.assertFalse([key for key in prices if key[0] == "gpt-ada"])
+        # The Chrome renderer rate is graded differently from the earlier cards' value of the same port.
+        port = {o["value"] for o in active if o["benchmark_id"] == "exploitbench-june-aug-2026-chrome-renderer--percent"
+                and o["model_id"] == "gpt-ada"}
+        self.assertEqual(port, {95.0})
+
     def test_google_price_rows_follow_the_page(self):
         google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
         active = [p for p in google if p["status"] == "active"]
@@ -928,7 +948,7 @@ class RealDatabase(unittest.TestCase):
 
     def test_benchmark_rows_do_not_hang_on_a_price_list(self):
         price_pubs = {p["id"] for p in self.db["publications"] if p.get("kind") == "official_price_list"}
-        self.assertEqual(len(price_pubs), 22)
+        self.assertEqual(len(price_pubs), 23)
         self.assertTrue(all(o["publication_id"] not in price_pubs for o in self.db["observations"]))
         self.assertGreaterEqual(len(self.db["prices"]), 2480)
 
@@ -1022,7 +1042,10 @@ class RealDatabase(unittest.TestCase):
         })
         others = {(o["benchmark_id"], o["model_id"]) for o in self.db["observations"]
                   if o["status"] == "active" and o["publication_id"] != pub}
-        self.assertFalse({(o["benchmark_id"], o["model_id"]) for o in rows} & others)
+        # The GPT-Ada system card later printed two cells the runs had filled; both values stay.
+        self.assertEqual({(o["benchmark_id"], o["model_id"]) for o in rows} & others, {
+            ("gpqa-diamond--percent", "gpt-6-1-terra"), ("gpqa-diamond--percent", "gpt-6-3-astra"),
+        })
         value = {(o["benchmark_id"], o["model_id"]): o["value"] for o in rows}
         self.assertEqual(value[("gpqa-diamond--percent", "grok-4-7")], 92.7)
         self.assertEqual(value[("frontiermath-tier-1-3-v2--percent", "gpt-6-astra")], 93.7)
