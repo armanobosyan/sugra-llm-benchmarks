@@ -1,7 +1,7 @@
 {
   "schema_version": "1.3.0",
-  "data_version": "2026122401",
-  "as_of": "2026-12-24",
+  "data_version": "2026122501",
+  "as_of": "2026-12-25",
   "taxonomy_note": "Sugra editorial taxonomy for navigating the collected catalog. It is not an international standard and not a claim that the whole industry has exactly 20 directions. One primary direction per family; overlaps are expressed by tags. A family is not a unit for comparing results: compare a specific test version and a compatible protocol.",
   "default_publication_id": "publication-google-gemini-4-argon",
   "comparison_policy": {
@@ -40805,6 +40805,14 @@
       }
     },
     {
+      "id": "minimax-m4-highspeed",
+      "name": "MiniMax M4 Highspeed",
+      "developer": "MiniMax",
+      "identity_scope": "named text model; API price on the publisher price list. No benchmark observation in this version.",
+      "release_date": null,
+      "latest": false
+    },
+    {
       "id": "qwen4-35b-a3b",
       "name": "Qwen4-35B-A3B",
       "developer": "Alibaba",
@@ -42967,11 +42975,11 @@
       "url": "https://developers.openai.com/api/docs/pricing",
       "source_id": "publication-openai-api-pricing",
       "published_at": null,
-      "checked_on": "2026-12-11",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://developers.openai.com/api/docs/pricing",
-      "coverage": "Text token tables transcribed, including flagship, batch, flex, fast, ultrafast, cyber, Rosalind, image token rates, realtime text and image rates, embeddings, moderation and the printed codex and search rows. Left out: audio and realtime voice, TTS, transcription per minute, tools, fine-tuning, and the stated 10 percent regional uplift. Read again 2026-12-11: gpt-6.3-astra added from its model page. Standard, Batch at half, and Fast at double, for short and long context at 272,000 tokens. Cache write is stored for 30 minutes and for 12 hours. Ultrafast is not offered. On 2026-12-23 the GPT-6.2 Cyber model page was read for its prices."
+      "coverage": "Text token tables transcribed, including flagship, batch, flex, fast, ultrafast, cyber, Rosalind, image token rates, realtime text and image rates, embeddings, moderation and the printed codex and search rows. Left out: audio and realtime voice, TTS, transcription per minute, tools, fine-tuning, and the stated 10 percent regional uplift. Read again 2026-12-11: gpt-6.3-astra added from its model page. Standard, Batch at half, and Fast at double, for short and long context at 272,000 tokens. Cache write is stored for 30 minutes and for 12 hours. Ultrafast is not offered. On 2026-12-23 the GPT-6.2 Cyber model page was read for its prices. Read again 2026-12-25: GPT-5.6 Sol is back at its list price, $5 input and $30 output, so the promotional rows are superseded. 163 rows of 24 models that were shut down and left the page are withdrawn."
     },
     {
       "id": "publication-anthropic-api-pricing",
@@ -42980,11 +42988,11 @@
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "source_id": "publication-anthropic-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.claude.com/docs/en/about-claude/pricing",
-      "coverage": "Standard, batch and fast-mode token tables transcribed, including Haiku 5.5 short and long context. Left out: cache prices on batch and fast mode where the page states a multiplier and does not print the cells, the 1.1x US inference multiplier, Bedrock, Vertex, Foundry and CCU marketplace billing."
+      "coverage": "Standard, batch and fast-mode token tables transcribed, including Haiku 5.5 short and long context. Left out: cache prices on batch and fast mode where the page states a multiplier and does not print the cells, the 1.1x US inference multiplier, Bedrock, Vertex, Foundry and CCU marketplace billing. Read again 2026-12-25: the fast mode table no longer lists Claude Opus 4.8, so its two fast rows are withdrawn."
     },
     {
       "id": "publication-google-gemini-api-pricing",
@@ -43006,11 +43014,11 @@
       "url": "https://docs.x.ai/developers/pricing",
       "source_id": "publication-xai-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://docs.x.ai/developers/pricing",
-      "coverage": "Text token table, the printed Grok 4.7 Fast table, and Imagine image and video rates transcribed. Left out: voice, tools, files and collections, the 20 percent batch discount and the 2x priority multiplier because the cells are not printed. The US endpoint example for grok-4.7 is $2.20, $0.55 and $6.60 below 200k tokens and $4.40, $1.10 and $13.20 above. It is not expanded to every model."
+      "coverage": "Text token table, the printed Grok 4.7 Fast table, and Imagine image and video rates transcribed. Left out: voice, tools, files and collections, the 20 percent batch discount and the 2x priority multiplier because the cells are not printed. The US endpoint example for grok-4.7 is $2.20, $0.55 and $6.60 below 200k tokens and $4.40, $1.10 and $13.20 above. It is not expanded to every model. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-alibaba-model-studio-pricing",
@@ -43019,11 +43027,11 @@
       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "source_id": "publication-alibaba-model-studio-pricing",
       "published_at": null,
-      "checked_on": "2026-11-17",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-      "coverage": "USD prices from the English Model Studio page titled Model inference pricing. Text, image and video rates for Alibaba models are transcribed, including context bands and cache-hit columns the page prints. A stated percent off without a discounted figure stays a note on the list price. Left out: hosted models from other developers, audio, TTS, ASR, per-call fees, and free-quota windows. A separate explicit cache-create table was not on the page. Read again 2026-11-17: qwen4-max added. The page now prints a cache price table for it (cache read, and explicit cache write with a 5-minute or a 1-hour lifetime); those rates are stored. Its batch prices are left out, and the US deployment scope lists no qwen4-max row."
+      "coverage": "USD prices from the English Model Studio page titled Model inference pricing. Text, image and video rates for Alibaba models are transcribed, including context bands and cache-hit columns the page prints. A stated percent off without a discounted figure stays a note on the list price. Left out: hosted models from other developers, audio, TTS, ASR, per-call fees, and free-quota windows. A separate explicit cache-create table was not on the page. Read again 2026-11-17: qwen4-max added. The page now prints a cache price table for it (cache read, and explicit cache write with a 5-minute or a 1-hour lifetime); those rates are stored. Its batch prices are left out, and the US deployment scope lists no qwen4-max row. Read again 2026-12-25: Qwen3.8 Max Prime and Qwen Math Plus 2024-08-16 are no longer on the page, so their rows are withdrawn."
     },
     {
       "id": "publication-deepseek-api-pricing",
@@ -43032,11 +43040,11 @@
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "source_id": "publication-deepseek-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "coverage": "Peak and off-peak cache-hit, cache-miss and output rates for the two rows the page prints: deepseek-flash, which the page maps to DeepSeek-V4.1-Flash-1017 since 2026-10-17 at the rates it printed for DeepSeek-V4.1-Flash on 2026-10-15, and deepseek-v4-pro, which the page maps to DeepSeek-V4-Pro-0813 (rows on that model since 2026-10-25; the rows first stored on the April DeepSeek-V4-Pro preview record are withdrawn). The rows for DeepSeek-V4.1-Flash keep the rates printed for it on 2026-10-15. A DeepSeek news post said v4-pro traffic routes to Flash from 2026-09-14. Legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are not separate models; the page says they are served by DeepSeek-V4.1-Flash-1017. Left as a rule, not rows: the Search and Fetch APIs at 0.75 USD per 1,000 successful requests each, billed from 2026-11-01 00:00 Beijing time."
+      "coverage": "Peak and off-peak cache-hit, cache-miss and output rates for the two rows the page prints: deepseek-flash, which the page maps to DeepSeek-V4.1-Flash-1017 since 2026-10-17 at the rates it printed for DeepSeek-V4.1-Flash on 2026-10-15, and deepseek-v4-pro, which the page maps to DeepSeek-V4-Pro-0813 (rows on that model since 2026-10-25; the rows first stored on the April DeepSeek-V4-Pro preview record are withdrawn). The rows for DeepSeek-V4.1-Flash keep the rates printed for it on 2026-10-15. A DeepSeek news post said v4-pro traffic routes to Flash from 2026-09-14. Legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp are not separate models; the page says they are served by DeepSeek-V4.1-Flash-1017. Left as a rule, not rows: the Search and Fetch APIs at 0.75 USD per 1,000 successful requests each, billed from 2026-11-01 00:00 Beijing time. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-moonshot-kimi-api-pricing",
@@ -43045,11 +43053,11 @@
       "url": "https://platform.kimi.com/docs/pricing/chat",
       "source_id": "publication-moonshot-kimi-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.kimi.com/docs/pricing/chat",
-      "coverage": "K3, K3.1 Pro, K3.1 Pro Highspeed and K2 token prices in CNY per 1,000,000 tokens. Not converted. A tech-blog USD quote is not on this page and is not stored. File APIs marked free for a limited time are not model prices."
+      "coverage": "K3, K3.1 Pro, K3.1 Pro Highspeed and K2 token prices in CNY per 1,000,000 tokens. Not converted. A tech-blog USD quote is not on this page and is not stored. File APIs marked free for a limited time are not model prices. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-mistral-api-pricing",
@@ -43058,11 +43066,11 @@
       "url": "https://docs.mistral.ai/inference/pricing",
       "source_id": "publication-mistral-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-05",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://docs.mistral.ai/inference/pricing",
-      "coverage": "Mistral text, code, moderation and OCR prices, with the Cached input column added on 2026-10-19. On 2026-11-05 the page prints Mistral Large 4 at the open-weight release price and no sale, and no longer lists Mistral Large 3, Mistral Medium 3.5 or the OCR 4.1 annotated-pages meter; those rows and the preview sale and list rows are withdrawn. Left out: Voxtral audio, the OCR cached price per 1000 pages, and the models Mistral hosts for other developers (Z.ai GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash 1017), whose own price pages are the source. The page has Batch and Priority tabs that were not transcribed. On 2026-12-23 the standard rates of Mistral 5 Flash and Mistral 5 Nano were added; the other rows were not read again."
+      "coverage": "Mistral text, code, moderation and OCR prices, with the Cached input column added on 2026-10-19. On 2026-11-05 the page prints Mistral Large 4 at the open-weight release price and no sale, and no longer lists Mistral Large 3, Mistral Medium 3.5 or the OCR 4.1 annotated-pages meter; those rows and the preview sale and list rows are withdrawn. Left out: Voxtral audio, the OCR cached price per 1000 pages, and the models Mistral hosts for other developers (Z.ai GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash 1017), whose own price pages are the source. The page has Batch and Priority tabs that were not transcribed. On 2026-12-23 the standard rates of Mistral 5 Flash and Mistral 5 Nano were added; the other rows were not read again. Read again 2026-12-25: Codestral 25.08 is no longer priced, and the page prints a dash for cached input on Mistral Small 4, the three Ministral 3 models and Codestral Embed; those rows are withdrawn."
     },
     {
       "id": "publication-zai-api-pricing",
@@ -43071,11 +43079,11 @@
       "url": "https://docs.z.ai/guides/overview/pricing",
       "source_id": "publication-zai-api-pricing",
       "published_at": null,
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://docs.z.ai/guides/overview/pricing",
-      "coverage": "Text, vision, image, video and the printed agent token rates. Limited-time free storage has no printed end date. Left out: web search per use, and GLM-ASR audio. Read again 2026-12-10: GLM-5.4 added from Latest Models at $1.4, $0.26 cached input, $4.4 output, and limited-time free cache storage."
+      "coverage": "Text, vision, image, video and the printed agent token rates. Limited-time free storage has no printed end date. Left out: web search per use, and GLM-ASR audio. Read again 2026-12-10: GLM-5.4 added from Latest Models at $1.4, $0.26 cached input, $4.4 output, and limited-time free cache storage. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-meta-muse-spark-1-1",
@@ -43214,11 +43222,11 @@
       "url": "https://platform.minimax.io/docs/pricing/overview",
       "source_id": "publication-minimax-api-pricing",
       "published_at": null,
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.minimax.io/docs/pricing/overview",
-      "coverage": "The LLM section of the pricing overview, read 2026-12-03: MiniMax-M4 input, output and prompt-caching read. Earlier rows were read on 2026-11-19 from the pay-as-you-go page and keep that page as their own source: MiniMax-M3.1-Flash and MiniMax-M3, Standard and Priority, with the 512k split. Left out: audio, video, image, music and tool prices."
+      "coverage": "The LLM section of the pricing overview, read 2026-12-03: MiniMax-M4 input, output and prompt-caching read. Earlier rows were read on 2026-11-19 from the pay-as-you-go page and keep that page as their own source: MiniMax-M3.1-Flash and MiniMax-M3, Standard and Priority, with the 512k split. Left out: audio, video, image, music and tool prices. Read again 2026-12-25: MiniMax-M4-Highspeed and the US hosting rates of both M4 models added. US hosting is run by partners."
     },
     {
       "id": "publication-xiaomi-mimo-api-pricing",
@@ -43227,11 +43235,11 @@
       "url": "https://platform.xiaomimimo.com/#/docs/pricing",
       "source_id": "publication-xiaomi-mimo-api-pricing",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.xiaomimimo.com/#/docs/pricing",
-      "coverage": "Language-model tables of the pay-as-you-go page (the page says updated 2026-10-08): domestic prices in yuan and overseas prices in US dollars, real-time and batch. mimo-v2.6-pro-ultraspeed is the same Pro checkpoint served faster and is stored as the ultrafast schedule of MiMo-V2.6-Pro. mimo-v2.5-pro and mimo-v2.5 print no price: the page says they route to V2.6 and are deprecated on 2026-10-21. Cache writes are stated as free for a limited time and are not stored as rows. Left out: ASR, TTS and web search."
+      "coverage": "Language-model tables of the pay-as-you-go page (the page says updated 2026-10-08): domestic prices in yuan and overseas prices in US dollars, real-time and batch. mimo-v2.6-pro-ultraspeed is the same Pro checkpoint served faster and is stored as the ultrafast schedule of MiMo-V2.6-Pro. mimo-v2.5-pro and mimo-v2.5 print no price: the page says they route to V2.6 and are deprecated on 2026-10-21. Cache writes are stated as free for a limited time and are not stored as rows. Left out: ASR, TTS and web search. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-meta-model-api-pricing",
@@ -43240,11 +43248,11 @@
       "url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_id": "publication-meta-model-api-pricing",
       "published_at": null,
-      "checked_on": "2026-12-12",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://dev.meta.ai/docs/pricing-rate-limits",
-      "coverage": "Model pricing tables of the pay-as-you-go page: Muse Wonder (muse-wonder-1.0) in Standard mode, Muse Ember (muse-ember-1.0) in Standard mode, Muse Spark 1.3, 1.2 and 1.1 in Standard mode, and 1.3 and 1.2 in Contributor mode, which trades permission to train on the content for lower prices. Muse Ember is the one model with a long-context price: a request over 200K input tokens, cached tokens included, is billed at the long rates in full; the other models print none. Left out: web search grounding, Muse Image, Muse Voice Transcribe and SAM. Muse Spark Open and Muse Glimmer are open-weight models with no price on this page. Muse Ember 1.1, checked 2026-12-12: input $0.07, cached input $0.002 and output $0.35 per million tokens in Standard mode, the same rate at any context length, after a free period from December 8 through 11:59pm Pacific Time on December 15, 2026. The free period is stored as a promotional zero."
+      "coverage": "Model pricing tables of the pay-as-you-go page: Muse Wonder (muse-wonder-1.0) in Standard mode, Muse Ember (muse-ember-1.0) in Standard mode, Muse Spark 1.3, 1.2 and 1.1 in Standard mode, and 1.3 and 1.2 in Contributor mode, which trades permission to train on the content for lower prices. Muse Ember is the one model with a long-context price: a request over 200K input tokens, cached tokens included, is billed at the long rates in full; the other models print none. Left out: web search grounding, Muse Image, Muse Voice Transcribe and SAM. Muse Spark Open and Muse Glimmer are open-weight models with no price on this page. Muse Ember 1.1, checked 2026-12-12: input $0.07, cached input $0.002 and output $0.35 per million tokens in Standard mode, the same rate at any context length, after a free period from December 8 through 11:59pm Pacific Time on December 15, 2026. The free period is stored as a promotional zero. Read again 2026-12-25: the contributor variants of Muse Spark 1.3 and 1.2 left the Model API on 2026-12-16, so their rows are withdrawn."
     },
     {
       "id": "publication-stepfun-api-pricing",
@@ -43253,11 +43261,11 @@
       "url": "https://platform.stepfun.ai/docs/en/pricing/details",
       "source_id": "publication-stepfun-api-pricing",
       "published_at": null,
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.stepfun.ai/docs/en/pricing/details",
-      "coverage": "Token-priced text and vision tables of the Pricing Details page: multimodal reasoning, reasoning and vision models; cache-miss input stored as input, cache-hit input as cached input. Left out: speech, text-to-speech, recognition, image generation and value-added capabilities. Read again 2026-12-10: step-5 added from the guides pricing page, same three rates as step-5-preview ($1.00, $0.10, $2.70)."
+      "coverage": "Token-priced text and vision tables of the Pricing Details page: multimodal reasoning, reasoning and vision models; cache-miss input stored as input, cache-hit input as cached input. Left out: speech, text-to-speech, recognition, image generation and value-added capabilities. Read again 2026-12-10: step-5 added from the guides pricing page, same three rates as step-5-preview ($1.00, $0.10, $2.70). Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-moonshot-kimi-api-pricing-international",
@@ -43266,11 +43274,11 @@
       "url": "https://platform.moonshot.ai/docs/pricing/chat",
       "source_id": "publication-moonshot-kimi-api-pricing-international",
       "published_at": null,
-      "checked_on": "2026-11-19",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://platform.moonshot.ai/docs/pricing/chat",
-      "coverage": "The Model Pricing tables of the international platform, in US dollars: K3, K3.1 Pro and K3.1 Pro Highspeed with cache writes for the 5-minute and 1-hour lifetimes, K2.7 Code, K2.7 Code Highspeed and K2.6. The Chinese platform page prints the same models in yuan and is stored separately. Prices exclude taxes. Kimi K2.5 is not on the page. Since October 2026 the page address redirects to https://platform.kimi.ai/docs/pricing/chat; the K3.1 rows cite that address."
+      "coverage": "The Model Pricing tables of the international platform, in US dollars: K3, K3.1 Pro and K3.1 Pro Highspeed with cache writes for the 5-minute and 1-hour lifetimes, K2.7 Code, K2.7 Code Highspeed and K2.6. The Chinese platform page prints the same models in yuan and is stored separately. Prices exclude taxes. Kimi K2.5 is not on the page. Since October 2026 the page address redirects to https://platform.kimi.ai/docs/pricing/chat; the K3.1 rows cite that address. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-microsoft-foundry-models-pricing",
@@ -43292,11 +43300,11 @@
       "url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
       "source_id": "publication-github-copilot-models-pricing",
       "published_at": null,
-      "checked_on": "2026-11-18",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
-      "coverage": "The per-token rates GitHub Copilot charges for MAI Code 2 and MAI Code 2 Flash (Microsoft table: input, cached input, output, in US dollars per million tokens, billed as AI credits at $0.01 each): the promotional rate the footnotes print until May 17, 2027 and the rate from that day. GitHub is a Microsoft company, and Copilot is where Microsoft prices these two models: the launch post names GitHub Copilot as where they are available and computes the MAI cost per task at this 50% promotional price; MAI Code 2 Flash is in limited-access preview in Microsoft Foundry, whose price page does not list it. The same Copilot page prices other developers' models at their own API list rates (Claude Opus 5.5 at $4 input and $20 output, GPT-6 Sol at $2 and $10 up to 272K input tokens). Left out: MAI-Code-1.1-Flash (no benchmark row in the catalog), every other developer's model (their own price lists are stored), code completions, code review and the annual plan multipliers."
+      "coverage": "The per-token rates GitHub Copilot charges for MAI Code 2 and MAI Code 2 Flash (Microsoft table: input, cached input, output, in US dollars per million tokens, billed as AI credits at $0.01 each): the promotional rate the footnotes print until May 17, 2027 and the rate from that day. GitHub is a Microsoft company, and Copilot is where Microsoft prices these two models: the launch post names GitHub Copilot as where they are available and computes the MAI cost per task at this 50% promotional price; MAI Code 2 Flash is in limited-access preview in Microsoft Foundry, whose price page does not list it. The same Copilot page prices other developers' models at their own API list rates (Claude Opus 5.5 at $4 input and $20 output, GPT-6 Sol at $2 and $10 up to 272K input tokens). Left out: MAI-Code-1.1-Flash (no benchmark row in the catalog), every other developer's model (their own price lists are stored), code completions, code review and the annual plan multipliers. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-microsoft-mai-thinking-1-technical-report",
@@ -43773,11 +43781,11 @@
       "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
       "source_id": "publication-thinkingmachines-tinker-pricing",
       "published_at": null,
-      "checked_on": "2026-11-07",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-      "coverage": "The Inkling 2 Small row of the Serverless Inference (Beta) table: prefill (input), cached prefill and sample (output) prices, per million tokens as the page states. Left out: the Training table (prefill, sample and train prices for fine-tuning on Tinker) and every other model on the page."
+      "coverage": "The Inkling 2 Small row of the Serverless Inference (Beta) table: prefill (input), cached prefill and sample (output) prices, per million tokens as the page states. Left out: the Training table (prefill, sample and train prices for fine-tuning on Tinker) and every other model on the page. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-anthropic-claude-fable-5-2",
@@ -43929,11 +43937,11 @@
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
       "source_id": "publication-amazon-ergo-bedrock-pricing",
       "published_at": "2026-12-01",
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-25",
       "kind": "official_price_list",
       "comparison_scope": "price_list",
       "methodology_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-      "coverage": "The on-demand table on the Bedrock model card: Global CRIS and US CRIS, Standard tier, input, output, cache read and cache write (TTL 30 mins). Eight rows. Standard, Flex and Batch are the same rate, so Flex and Batch are not given extra rows. Turbo mode is a limited preview and its pricing is not printed. Left out: the regional availability grid, quotas and sample code. The Hugging Face card prints only the Global triple ($1 input, $0.03 cached input, $3 output) and is not a second price list. The Bedrock card says the knowledge cutoff is May 2026 and the Hugging Face card says June 2026. The catalog has no cutoff fact, so neither date is stored."
+      "coverage": "The on-demand table on the Bedrock model card: Global CRIS and US CRIS, Standard tier, input, output, cache read and cache write (TTL 30 mins). Eight rows. Standard, Flex and Batch are the same rate, so Flex and Batch are not given extra rows. Turbo mode is a limited preview and its pricing is not printed. Left out: the regional availability grid, quotas and sample code. The Hugging Face card prints only the Global triple ($1 input, $0.03 cached input, $3 output) and is not a second price list. The Bedrock card says the knowledge cutoff is May 2026 and the Hugging Face card says June 2026. The catalog has no cutoff fact, so neither date is stored. Read again 2026-12-25: the active rows still match the page."
     },
     {
       "id": "publication-minimax-m4",
@@ -567979,6 +567987,12 @@
       "reviewer": "Sugra research preparation",
       "reason": "GPT-Ada (21 December 2026), Gemini Titanium (16 December 2026) and Hy4.1 flash, each from its developer's own pages. GPT-Ada and Gemini Titanium are open only to selected partners; OpenAI prints no price for GPT-Ada.",
       "added_observations": 239
+    },
+    {
+      "at": "2026-12-25",
+      "reviewer": "Sugra research preparation",
+      "reason": "Price lists read again on 2026-12-25. GPT-5.6 Sol returns to its list price (32 promotional rows superseded, 40 list rows added). 183 rows are withdrawn because the page no longer prints them. MiniMax M4 Highspeed and US hosting are added (9 rows).",
+      "added_observations": 0
     }
   ],
   "prices": [
@@ -568672,7 +568686,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-standard-short-promotional"
     },
@@ -568694,7 +568708,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-standard-short-promotional"
     },
@@ -568716,7 +568730,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-standard-short-promotional"
     },
@@ -568738,7 +568752,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-standard-short-promotional"
     },
@@ -568760,7 +568774,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-standard-long-promotional"
     },
@@ -568782,7 +568796,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-standard-long-promotional"
     },
@@ -568804,7 +568818,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-standard-long-promotional"
     },
@@ -568826,7 +568840,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-standard-long-promotional"
     },
@@ -569898,8 +569912,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -569919,8 +569934,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-cached-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -569940,8 +569956,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -569961,8 +569978,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-mini-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -569982,8 +570000,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-mini-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-cached-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -570003,8 +570022,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-mini-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -570024,8 +570044,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-nano-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -570045,8 +570066,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-nano-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-cached-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -570066,8 +570088,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-nano-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-pro",
@@ -570087,8 +570110,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-pro-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-pro-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-pro",
@@ -570108,8 +570132,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-5-pro-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-pro-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1",
@@ -570255,8 +570280,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1-nano",
@@ -570276,8 +570302,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-cached-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1-nano",
@@ -570297,8 +570324,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o",
@@ -570381,8 +570409,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-2024-05-13",
@@ -570402,8 +570431,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-mini",
@@ -570486,8 +570516,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o1-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1",
@@ -570507,8 +570538,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o1-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-cached-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1",
@@ -570528,8 +570560,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o1-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1-pro",
@@ -570549,8 +570582,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o1-pro-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-pro-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1-pro",
@@ -570570,8 +570604,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o1-pro-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-pro-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-pro",
@@ -570591,8 +570626,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-pro-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-pro-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-pro",
@@ -570612,8 +570648,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-pro-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-pro-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -570633,8 +570670,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -570654,8 +570692,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-cached-input-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -570675,8 +570714,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-output-standard-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -570696,8 +570736,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o4-mini-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -570717,8 +570758,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o4-mini-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-cached-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -570738,8 +570780,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o4-mini-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-mini",
@@ -570759,8 +570802,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-mini-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-mini-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-mini",
@@ -570780,8 +570824,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-mini-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-mini-cached-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-mini",
@@ -570801,8 +570846,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-o3-mini-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-mini-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-turbo-2024-04-09",
@@ -570822,8 +570868,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-turbo-2024-04-09-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-turbo-2024-04-09-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-turbo-2024-04-09",
@@ -570843,8 +570890,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-turbo-2024-04-09-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-turbo-2024-04-09-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-0613",
@@ -570864,8 +570912,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-0613-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-0613-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-0613",
@@ -570885,8 +570934,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-4-0613-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-0613-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo",
@@ -570906,8 +570956,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo",
@@ -570927,8 +570978,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-0125",
@@ -570948,8 +571000,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-0125-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-0125-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-0125",
@@ -570969,8 +571022,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-0125-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-0125-output-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-1106",
@@ -570990,8 +571044,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-1106-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-1106-input-standard-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-1106",
@@ -571011,8 +571066,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-1106-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-1106-output-standard-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-instruct",
@@ -571032,8 +571088,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-instruct-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-instruct-input-standard-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-instruct",
@@ -571053,8 +571110,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-instruct-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-instruct-output-standard-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "davinci-002",
@@ -571074,8 +571132,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-davinci-002-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-davinci-002-input-standard-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "davinci-002",
@@ -571095,8 +571154,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-davinci-002-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-davinci-002-output-standard-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "babbage-002",
@@ -571116,8 +571176,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-babbage-002-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-babbage-002-input-standard-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "babbage-002",
@@ -571137,8 +571198,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship standard table",
-      "status": "active",
-      "id": "price-babbage-002-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-babbage-002-output-standard-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-6-astra",
@@ -571830,7 +571892,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-batch-short-promotional"
     },
@@ -571852,7 +571914,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-batch-short-promotional"
     },
@@ -571874,7 +571936,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-batch-short-promotional"
     },
@@ -571896,7 +571958,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-batch-short-promotional"
     },
@@ -571918,7 +571980,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-batch-long-promotional"
     },
@@ -571940,7 +572002,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-batch-long-promotional"
     },
@@ -571962,7 +572024,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-batch-long-promotional"
     },
@@ -571984,7 +572046,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-batch-long-promotional"
     },
@@ -573014,8 +573076,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -573035,8 +573098,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-cached-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -573056,8 +573120,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -573077,8 +573142,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-mini-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -573098,8 +573164,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-mini-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-cached-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -573119,8 +573186,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-mini-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -573140,8 +573208,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-nano-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -573161,8 +573230,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-nano-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-cached-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -573182,8 +573252,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-nano-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-pro",
@@ -573203,8 +573274,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-pro-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-pro-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-pro",
@@ -573224,8 +573296,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-5-pro-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-pro-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1",
@@ -573329,8 +573402,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1-nano",
@@ -573350,8 +573424,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o",
@@ -573413,8 +573488,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-2024-05-13",
@@ -573434,8 +573510,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-mini",
@@ -573497,8 +573574,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o1-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1",
@@ -573518,8 +573596,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o1-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1-pro",
@@ -573539,8 +573618,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o1-pro-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-pro-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o1-pro",
@@ -573560,8 +573640,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o1-pro-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o1-pro-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-pro",
@@ -573581,8 +573662,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-pro-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-pro-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-pro",
@@ -573602,8 +573684,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-pro-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-pro-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -573623,8 +573706,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-input-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -573644,8 +573728,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-output-batch-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -573665,8 +573750,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o4-mini-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -573686,8 +573772,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o4-mini-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-mini",
@@ -573707,8 +573794,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-mini-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-mini-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3-mini",
@@ -573728,8 +573816,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-o3-mini-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-mini-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-turbo-2024-04-09",
@@ -573749,8 +573838,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-turbo-2024-04-09-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-turbo-2024-04-09-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-turbo-2024-04-09",
@@ -573770,8 +573860,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-turbo-2024-04-09-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-turbo-2024-04-09-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-0613",
@@ -573791,8 +573882,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-0613-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-0613-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-0613",
@@ -573812,8 +573904,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-4-0613-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-0613-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-0125",
@@ -573833,8 +573926,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-0125-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-0125-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-0125",
@@ -573854,8 +573948,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-0125-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-0125-output-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-1106",
@@ -573875,8 +573970,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-1106-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-1106-input-batch-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-3-5-turbo-1106",
@@ -573896,8 +573992,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-gpt-3-5-turbo-1106-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-3-5-turbo-1106-output-batch-any-list",
+      "note": "Shut down Sep 28, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "davinci-002",
@@ -573917,8 +574014,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-davinci-002-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-davinci-002-input-batch-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "davinci-002",
@@ -573938,8 +574036,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-davinci-002-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-davinci-002-output-batch-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "babbage-002",
@@ -573959,8 +574058,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-babbage-002-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-babbage-002-input-batch-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "babbage-002",
@@ -573980,8 +574080,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship batch table",
-      "status": "active",
-      "id": "price-babbage-002-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-babbage-002-output-batch-any-list",
+      "note": "Shut down Oct 28, 2024; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-6-astra",
@@ -574673,7 +574774,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-flex-short-promotional"
     },
@@ -574695,7 +574796,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-flex-short-promotional"
     },
@@ -574717,7 +574818,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-flex-short-promotional"
     },
@@ -574739,7 +574840,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-flex-short-promotional"
     },
@@ -574761,7 +574862,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-flex-long-promotional"
     },
@@ -574783,7 +574884,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-flex-long-promotional"
     },
@@ -574805,7 +574906,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-flex-long-promotional"
     },
@@ -574827,7 +574928,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-flex-long-promotional"
     },
@@ -575815,8 +575916,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -575836,8 +575938,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-cached-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-cached-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -575857,8 +575960,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-output-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -575878,8 +575982,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-mini-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -575899,8 +576004,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-mini-cached-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-cached-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -575920,8 +576026,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-mini-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-output-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -575941,8 +576048,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-nano-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -575962,8 +576070,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-nano-cached-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-cached-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-nano",
@@ -575983,8 +576092,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-gpt-5-nano-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-nano-output-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -576004,8 +576114,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o3-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -576025,8 +576136,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o3-cached-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-cached-input-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -576046,8 +576158,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o3-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-output-flex-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -576067,8 +576180,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o4-mini-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-input-flex-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -576088,8 +576202,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o4-mini-cached-input-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-cached-input-flex-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -576109,8 +576224,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship flex table",
-      "status": "active",
-      "id": "price-o4-mini-output-flex-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-output-flex-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-6-astra",
@@ -576802,7 +576918,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-fast-short-promotional"
     },
@@ -576824,7 +576940,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-fast-short-promotional"
     },
@@ -576846,7 +576962,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-fast-short-promotional"
     },
@@ -576868,7 +576984,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-fast-short-promotional"
     },
@@ -576890,7 +577006,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-input-fast-long-promotional"
     },
@@ -576912,7 +577028,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cached-input-fast-long-promotional"
     },
@@ -576934,7 +577050,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-cache-write-fast-long-promotional"
     },
@@ -576956,7 +577072,7 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
+      "status": "superseded",
       "note": "Promotional pricing is available at least through 2026-11-21. The later list price is not on the page.",
       "id": "price-gpt-5-6-sol-output-fast-long-promotional"
     },
@@ -577629,8 +577745,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -577650,8 +577767,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-cached-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-cached-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5",
@@ -577671,8 +577789,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-output-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -577692,8 +577811,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-mini-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -577713,8 +577833,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-mini-cached-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-cached-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-5-mini",
@@ -577734,8 +577855,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-5-mini-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-5-mini-output-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1",
@@ -577881,8 +578003,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-input-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1-nano",
@@ -577902,8 +578025,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-cached-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-cached-input-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4-1-nano",
@@ -577923,8 +578047,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-4-1-nano-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4-1-nano-output-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o",
@@ -578007,8 +578132,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-input-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-2024-05-13",
@@ -578028,8 +578154,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-gpt-4o-2024-05-13-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-4o-2024-05-13-output-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-4o-mini",
@@ -578112,8 +578239,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o3-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -578133,8 +578261,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o3-cached-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-cached-input-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o3",
@@ -578154,8 +578283,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o3-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o3-output-fast-any-list",
+      "note": "Shut down Dec 11, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -578175,8 +578305,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o4-mini-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-input-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -578196,8 +578327,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o4-mini-cached-input-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-cached-input-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "o4-mini",
@@ -578217,8 +578349,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "flagship fast table",
-      "status": "active",
-      "id": "price-o4-mini-output-fast-any-list"
+      "status": "withdrawn",
+      "id": "price-o4-mini-output-fast-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-6-astra",
@@ -582282,8 +582415,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -582303,8 +582437,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-cached-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-cached-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -582324,8 +582459,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-output-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-output-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -582345,8 +582481,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -582366,8 +582503,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-cached-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -582387,8 +582525,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-output-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -582408,8 +582547,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -582429,8 +582569,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-cached-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-cached-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -582450,8 +582591,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-output-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-output-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -582471,8 +582613,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -582492,8 +582635,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-cached-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -582513,8 +582657,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-input-standard-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -582534,8 +582679,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-cached-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-cached-input-standard-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -582555,8 +582701,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-output-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-output-standard-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -582576,8 +582723,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -582597,8 +582745,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-gpt-image-1-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-cached-input-standard-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582618,8 +582767,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582639,8 +582789,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-cached-input-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-cached-input-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582660,8 +582811,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-output-standard-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-output-standard-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582681,8 +582833,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582702,8 +582855,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-cached-input-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -582723,8 +582877,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image standard table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-output-standard-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-2",
@@ -583065,8 +583220,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -583086,8 +583242,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-cached-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-cached-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -583107,8 +583264,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-output-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-output-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -583128,8 +583286,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -583149,8 +583308,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-cached-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-5",
@@ -583170,8 +583330,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-5-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-5-output-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -583191,8 +583352,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -583212,8 +583374,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-cached-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-cached-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -583233,8 +583396,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-output-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-output-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -583254,8 +583418,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1-mini",
@@ -583275,8 +583440,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-mini-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-mini-cached-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -583296,8 +583462,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-input-batch-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -583317,8 +583484,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-cached-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-cached-input-batch-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -583338,8 +583506,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-output-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-output-batch-any-list-image",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -583359,8 +583528,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "gpt-image-1",
@@ -583380,8 +583550,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-gpt-image-1-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-gpt-image-1-cached-input-batch-any-list",
+      "note": "Shut down Oct 23, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583401,8 +583572,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583422,8 +583594,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-cached-input-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-cached-input-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583443,8 +583616,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-output-batch-any-list-image"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-output-batch-any-list-image",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583464,8 +583638,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583485,8 +583660,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-cached-input-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-cached-input-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chatgpt-image-latest",
@@ -583506,8 +583682,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_locator": "image batch table",
-      "status": "active",
-      "id": "price-chatgpt-image-latest-output-batch-any-list"
+      "status": "withdrawn",
+      "id": "price-chatgpt-image-latest-output-batch-any-list",
+      "note": "Shut down Dec 1, 2026; no longer on the price page read 2026-12-25."
     },
     {
       "model_id": "chat-latest",
@@ -586197,8 +586374,8 @@
       "checked_on": "2026-11-19",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "source_locator": "Fast mode table",
-      "status": "active",
-      "note": "Research preview. Cache multipliers are stated and not expanded.",
+      "status": "withdrawn",
+      "note": "Research preview. Cache multipliers are stated and not expanded. No longer in the fast mode table read 2026-12-25.",
       "id": "price-claude-opus-4-8-input-fast-any-list"
     },
     {
@@ -586219,8 +586396,8 @@
       "checked_on": "2026-11-19",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "source_locator": "Fast mode table",
-      "status": "active",
-      "note": "Research preview. Cache multipliers are stated and not expanded.",
+      "status": "withdrawn",
+      "note": "Research preview. Cache multipliers are stated and not expanded. No longer in the fast mode table read 2026-12-25.",
       "id": "price-claude-opus-4-8-output-fast-any-list"
     },
     {
@@ -597241,8 +597418,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "source_locator": "Model Studio pricing",
-      "status": "active",
-      "id": "price-qwen3-8-max-prime-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-qwen3-8-max-prime-input-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25."
     },
     {
       "model_id": "qwen3-8-max-prime",
@@ -597262,8 +597440,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "source_locator": "Model Studio pricing",
-      "status": "active",
-      "id": "price-qwen3-8-max-prime-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-qwen3-8-max-prime-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25."
     },
     {
       "model_id": "qwen3-8-max",
@@ -608120,8 +608299,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "source_locator": "Model Studio pricing",
-      "status": "active",
-      "id": "price-qwen-math-plus-2024-08-16-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-qwen-math-plus-2024-08-16-input-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25."
     },
     {
       "model_id": "qwen-math-plus-2024-08-16",
@@ -608141,8 +608321,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
       "source_locator": "Model Studio pricing",
-      "status": "active",
-      "id": "price-qwen-math-plus-2024-08-16-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-qwen-math-plus-2024-08-16-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25."
     },
     {
       "model_id": "qwen3-coder-flash",
@@ -618847,8 +619028,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing",
-      "status": "active",
-      "id": "price-codestral-2508-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-codestral-2508-input-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25; retirement is dated 2026-12-31."
     },
     {
       "model_id": "codestral-2508",
@@ -618868,8 +619050,9 @@
       "checked_on": "2026-10-15",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing",
-      "status": "active",
-      "id": "price-codestral-2508-output-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-codestral-2508-output-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25; retirement is dated 2026-12-31."
     },
     {
       "model_id": "codestral-embed-2505",
@@ -620922,8 +621105,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-mistral-small-4-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-mistral-small-4-cached-input-standard-any-list",
+      "note": "The page prints a dash for cached input, read 2026-12-25."
     },
     {
       "model_id": "ministral-3-14b-instruct-2512",
@@ -620943,8 +621127,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-ministral-3-14b-instruct-2512-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-ministral-3-14b-instruct-2512-cached-input-standard-any-list",
+      "note": "The page prints a dash for cached input, read 2026-12-25."
     },
     {
       "model_id": "ministral-8b-2512",
@@ -620964,8 +621149,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-ministral-8b-2512-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-ministral-8b-2512-cached-input-standard-any-list",
+      "note": "The page prints a dash for cached input, read 2026-12-25."
     },
     {
       "model_id": "ministral-3b-2512",
@@ -620985,8 +621171,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-ministral-3b-2512-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-ministral-3b-2512-cached-input-standard-any-list",
+      "note": "The page prints a dash for cached input, read 2026-12-25."
     },
     {
       "model_id": "codestral-2508",
@@ -621006,8 +621193,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-codestral-2508-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-codestral-2508-cached-input-standard-any-list",
+      "note": "No longer on the price page read 2026-12-25; retirement is dated 2026-12-31."
     },
     {
       "model_id": "codestral-embed-2505",
@@ -621027,8 +621215,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "source_locator": "API pricing, Cached input column",
-      "status": "active",
-      "id": "price-codestral-embed-2505-cached-input-standard-any-list"
+      "status": "withdrawn",
+      "id": "price-codestral-embed-2505-cached-input-standard-any-list",
+      "note": "The page prints a dash for cached input, read 2026-12-25."
     },
     {
       "model_id": "minimax-m3-1-flash",
@@ -622254,9 +622443,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-3-input-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "muse-spark-1-3",
@@ -622276,9 +622465,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-3-cached-input-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "muse-spark-1-3",
@@ -622298,9 +622487,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-3-output-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "muse-spark-1-2",
@@ -622320,9 +622509,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-2-input-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "muse-spark-1-2",
@@ -622342,9 +622531,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-2-cached-input-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "muse-spark-1-2",
@@ -622364,9 +622553,9 @@
       "checked_on": "2026-10-19",
       "source_url": "https://dev.meta.ai/docs/pricing-rate-limits",
       "source_locator": "Model pricing, Muse Spark, Contributor mode",
-      "status": "active",
+      "status": "withdrawn",
       "id": "price-muse-spark-1-2-output-contributor-any-list",
-      "note": "Contributor mode: Meta may use the prompts and responses to train future models."
+      "note": "Contributor mode: Meta may use the prompts and responses to train future models. The contributor variant was removed from the Model API on 2026-12-16; page read 2026-12-25."
     },
     {
       "model_id": "step-5-preview",
@@ -628763,6 +628952,1043 @@
       "status": "active",
       "note": "Access is limited to approved partners.",
       "id": "price-gemini-titanium-output-standard-any-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-standard-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 30,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-standard-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 0.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-standard-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 6.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-standard-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 12.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-standard-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 10,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-standard-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 45,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-standard-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 1,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-standard-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 12.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-standard-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship standard table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-standard-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 10,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-fast-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 60,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-fast-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 1,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-fast-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 12.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-fast-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-fast-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 20,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-fast-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 90,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-fast-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 2,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-fast-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-fast-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 50,
+      "unit": "usd_per_million_tokens",
+      "schedule": "fast",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship fast table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-fast-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 2.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-batch-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 15,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-batch-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 0.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-batch-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 3.125,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-batch-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 6.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-batch-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-batch-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 22.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-batch-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 0.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-batch-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 6.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-batch-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 12.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "batch",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship batch table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-batch-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 2.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-flex-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 15,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-flex-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 0.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-flex-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 3.125,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-flex-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 6.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "short",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-flex-short-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "input",
+      "value": 5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-input-flex-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "output",
+      "value": 22.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-output-flex-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cached_input",
+      "value": 0.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cached-input-flex-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 6.25,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "id": "price-gpt-5-6-sol-cache-write-flex-long-list"
+    },
+    {
+      "model_id": "gpt-5-6-sol",
+      "publication_id": "publication-openai-api-pricing",
+      "component": "cache_write",
+      "value": 12.5,
+      "unit": "usd_per_million_tokens",
+      "schedule": "flex",
+      "context_band": "long",
+      "context_threshold_tokens": 272000,
+      "modality": "text",
+      "region": null,
+      "meter": "12-hour",
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
+      "source_locator": "flagship flex table",
+      "status": "active",
+      "note": "This cache write price covers 12 hours of retention.",
+      "id": "price-gpt-5-6-sol-cache-write-12h-flex-long-list"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "input",
+      "value": 1.6,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-input-standard-any-list"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "output",
+      "value": 6.2,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-output-standard-any-list"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "cached_input",
+      "value": 0.1,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": null,
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-cached-input-standard-any-list"
+    },
+    {
+      "model_id": "minimax-m4",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "input",
+      "value": 1.2,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4 US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-input-standard-any-list-region-us"
+    },
+    {
+      "model_id": "minimax-m4",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "output",
+      "value": 4.65,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4 US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-output-standard-any-list-region-us"
+    },
+    {
+      "model_id": "minimax-m4",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "cached_input",
+      "value": 0.075,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4 US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-cached-input-standard-any-list-region-us"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "input",
+      "value": 2.4,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-input-standard-any-list-region-us"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "output",
+      "value": 9.3,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-output-standard-any-list-region-us"
+    },
+    {
+      "model_id": "minimax-m4-highspeed",
+      "publication_id": "publication-minimax-api-pricing",
+      "component": "cached_input",
+      "value": 0.15,
+      "unit": "usd_per_million_tokens",
+      "schedule": "standard",
+      "context_band": "any",
+      "context_threshold_tokens": null,
+      "modality": "text",
+      "region": "us",
+      "meter": null,
+      "offer": "list",
+      "valid_from": null,
+      "valid_until": null,
+      "checked_on": "2026-12-25",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
+      "source_locator": "LLM table, MiniMax-M4-Highspeed US Hosting (by partners)",
+      "status": "active",
+      "id": "price-minimax-m4-highspeed-cached-input-standard-any-list-region-us"
     }
   ],
   "router_prices": [

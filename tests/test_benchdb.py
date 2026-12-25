@@ -919,6 +919,22 @@ class RealDatabase(unittest.TestCase):
                 and o["model_id"] == "gpt-ada"}
         self.assertEqual(port, {95.0})
 
+    def test_price_lists_read_on_2026_12_25(self):
+        rows = [p for p in self.db["prices"] if p["model_id"] == "gpt-5-6-sol" and p["status"] == "active"]
+        self.assertEqual({p["offer"] for p in rows}, {"list"})
+        value = {(p["component"], p["schedule"], p["context_band"], p["meter"]): p["value"] for p in rows}
+        self.assertEqual(len(value), 40)
+        self.assertEqual((value["input", "standard", "short", None], value["output", "standard", "short", None]), (5, 30))
+        self.assertEqual((value["input", "batch", "short", None], value["output", "fast", "long", None]), (2.5, 90))
+        active = {p["model_id"] for p in self.db["prices"] if p["status"] == "active"}
+        self.assertFalse(active & {"gpt-5", "gpt-5-mini", "o3", "o4-mini", "codestral-2508", "qwen3-8-max-prime"})
+        self.assertLessEqual({"claude-opus-4-8", "muse-spark-1-3", "muse-spark-1-2", "gpt-4o", "gpt-5-3-codex"}, active)
+        m4 = {(p["model_id"], p["region"], p["component"]): p["value"] for p in self.db["prices"]
+              if p["model_id"].startswith("minimax-m4") and p["status"] == "active"}
+        self.assertEqual(len(m4), 12)
+        self.assertEqual(m4["minimax-m4-highspeed", None, "output"], 6.2)
+        self.assertEqual(m4["minimax-m4", "us", "input"], 1.2)
+
     def test_google_price_rows_follow_the_page(self):
         google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
         active = [p for p in google if p["status"] == "active"]
@@ -1155,9 +1171,9 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(one(model_id="amazon-ergo", component="output", region="us")["value"], 3.3)
         self.assertEqual(one(model_id="amazon-ergo", component="cached_input", region="us")["value"], 0.033)
         self.assertEqual(one(model_id="amazon-ergo", component="cache_write", region="us")["value"], 1.375)
-        self.assertEqual(one(model_id="minimax-m4", component="input")["value"], 0.8)
-        self.assertEqual(one(model_id="minimax-m4", component="output")["value"], 3.1)
-        self.assertEqual(one(model_id="minimax-m4", component="cached_input")["value"], 0.05)
+        self.assertEqual(one(model_id="minimax-m4", region=None, component="input")["value"], 0.8)
+        self.assertEqual(one(model_id="minimax-m4", region=None, component="output")["value"], 3.1)
+        self.assertEqual(one(model_id="minimax-m4", region=None, component="cached_input")["value"], 0.05)
         self.assertFalse([p for p in active if p["model_id"] == "amazon-ergo" and p["schedule"] != "standard"])
         self.assertFalse([p for p in active if p["model_id"] == "gemini-4-neon" and p["schedule"] == "free"])
         gone ={"mistral-large-4", "mistral-large-3", "mistral-medium-3-5"}
