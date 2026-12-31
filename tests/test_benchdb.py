@@ -945,6 +945,21 @@ class RealDatabase(unittest.TestCase):
         launch = {p["status"] for p in rows if p["publication_id"] == "publication-moonshot-kimi-k3-2-flash-pricing"}
         self.assertEqual(launch, {"superseded"})
 
+    def test_grok_5_launch(self):
+        rows = [o for o in self.db["observations"] if o["model_id"] == "grok-5"]
+        value = {(o["benchmark_id"], o["conditions"]["reasoning_effort"]): o["value"] for o in rows}
+        self.assertEqual(value["cursorbench-4-1--percent", "max"], 67.5)
+        self.assertEqual(value["cursorbench-4-1-average-cost-per-task--usd", "low"], 0.87)
+        self.assertEqual(value["teslabench--percent", "max"], 85.3)
+        self.assertEqual(value["teslabench--percent", None], 83.9)
+        self.assertEqual(value["frontierrsi-v1-2--score", "max"], 83.44)
+        self.assertEqual(value["artificial-analysis-intelligence-index-v5-1--score", "low"], 48)
+        price = {(p["offer"], p["context_band"], p["component"]): p["value"] for p in self.db["prices"] if p["model_id"] == "grok-5"}
+        self.assertEqual(len(price), 12)
+        for (offer, band, part), v in price.items():
+            if offer == "promotional":
+                self.assertEqual(v * 2, price["list", band, part])
+
     def test_google_price_rows_follow_the_page(self):
         google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
         active = [p for p in google if p["status"] == "active"]
@@ -1033,7 +1048,7 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(len(rows), 13)
         latest = {m["id"] for m in self.db["models"] if m.get("latest")}
         # A score stays when a newer model of the developer takes the latest place (coverage).
-        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3", "gpt-6-2-astra", "deepseek-v4-1-flash-1017"})
+        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3", "gpt-6-2-astra", "deepseek-v4-1-flash-1017", "grok-4-7"})
         others = {(o["benchmark_id"], o["model_id"]) for o in self.db["observations"]
                   if o["status"] == "active" and o["publication_id"] != pub}
         self.assertFalse({(o["benchmark_id"], o["model_id"]) for o in rows} & others)
@@ -1198,7 +1213,7 @@ class RealDatabase(unittest.TestCase):
                 "OpenAI": "gpt-6-3-astra",
                 "Anthropic": "claude-fable-5-2",
                 "Alibaba": "qwen4-max",
-                "xAI": "grok-4-7",
+                "xAI": "grok-5",
                 "Moonshot AI": "kimi-k3-1-pro",
                 "DeepSeek": "deepseek-v4-1-flash-1214",
                 "Z.ai": "glm-5-4",
