@@ -935,6 +935,31 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(m4["minimax-m4-highspeed", None, "output"], 6.2)
         self.assertEqual(m4["minimax-m4", "us", "input"], 1.2)
 
+    def test_kimi_k3_2_flash_open_api_prices(self):
+        rows = [p for p in self.db["prices"] if p["model_id"] == "kimi-k3-2-flash"]
+        parts = ("input", "output", "cached_input", "cache_write_5m", "cache_write_1h")
+        value = {(p["unit"][:3], p["component"]): p["value"] for p in rows if p["status"] == "active"}
+        self.assertEqual([value["usd", c] for c in parts], [0.3, 1.2, 0.006, 0.3, 0.6])
+        self.assertEqual([value["cny", c] for c in parts], [2, 8, 0.04, 2, 4])
+        self.assertEqual(len(value), 10)
+        launch = {p["status"] for p in rows if p["publication_id"] == "publication-moonshot-kimi-k3-2-flash-pricing"}
+        self.assertEqual(launch, {"superseded"})
+
+    def test_grok_5_launch(self):
+        rows = [o for o in self.db["observations"] if o["model_id"] == "grok-5"]
+        value = {(o["benchmark_id"], o["conditions"]["reasoning_effort"]): o["value"] for o in rows}
+        self.assertEqual(value["cursorbench-4-1--percent", "max"], 67.5)
+        self.assertEqual(value["cursorbench-4-1-average-cost-per-task--usd", "low"], 0.87)
+        self.assertEqual(value["teslabench--percent", "max"], 85.3)
+        self.assertEqual(value["teslabench--percent", None], 83.9)
+        self.assertEqual(value["frontierrsi-v1-2--score", "max"], 83.44)
+        self.assertEqual(value["artificial-analysis-intelligence-index-v5-1--score", "low"], 48)
+        price = {(p["offer"], p["context_band"], p["component"]): p["value"] for p in self.db["prices"] if p["model_id"] == "grok-5"}
+        self.assertEqual(len(price), 12)
+        for (offer, band, part), v in price.items():
+            if offer == "promotional":
+                self.assertEqual(v * 2, price["list", band, part])
+
     def test_google_price_rows_follow_the_page(self):
         google = [p for p in self.db["prices"] if p["publication_id"] == "publication-google-gemini-api-pricing"]
         active = [p for p in google if p["status"] == "active"]
@@ -1023,7 +1048,7 @@ class RealDatabase(unittest.TestCase):
         self.assertEqual(len(rows), 13)
         latest = {m["id"] for m in self.db["models"] if m.get("latest")}
         # A score stays when a newer model of the developer takes the latest place (coverage).
-        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3", "gpt-6-2-astra", "deepseek-v4-1-flash-1017"})
+        self.assertEqual({o["model_id"] for o in rows} - latest, {"hy4-preview", "qwen3-8-max", "minimax-m3-1-flash", "glm-5-3", "gpt-6-2-astra", "deepseek-v4-1-flash-1017", "grok-4-7"})
         others = {(o["benchmark_id"], o["model_id"]) for o in self.db["observations"]
                   if o["status"] == "active" and o["publication_id"] != pub}
         self.assertFalse({(o["benchmark_id"], o["model_id"]) for o in rows} & others)
@@ -1047,8 +1072,9 @@ class RealDatabase(unittest.TestCase):
         rows = [o for o in self.db["observations"] if o["publication_id"] == pub]
         # 33 values for developers' latest models until 2026-11-22, then 288 for every catalog model (coverage).
         # 2026-12-23: 55 more, and one value the hub changed.
-        self.assertEqual(len(rows), 377)
-        self.assertEqual(len({o["model_id"] for o in rows}), 123)
+        # 2026-12-29: Kimi K3.2 Flash on SimpleQA Verified.
+        self.assertEqual(len(rows), 378)
+        self.assertEqual(len({o["model_id"] for o in rows}), 124)
         flash = {o["status"]: o["value"] for o in rows if o["model_id"] == "deepseek-v4-1-flash-1017"
                  and o["benchmark_id"] == "frontiermath-tier-4-v2--percent"}
         self.assertEqual(flash, {"superseded": 46.3, "active": 43.9})
@@ -1187,7 +1213,7 @@ class RealDatabase(unittest.TestCase):
                 "OpenAI": "gpt-6-3-astra",
                 "Anthropic": "claude-fable-5-2",
                 "Alibaba": "qwen4-max",
-                "xAI": "grok-4-7",
+                "xAI": "grok-5",
                 "Moonshot AI": "kimi-k3-1-pro",
                 "DeepSeek": "deepseek-v4-1-flash-1214",
                 "Z.ai": "glm-5-4",
@@ -1363,10 +1389,12 @@ class RealDatabase(unittest.TestCase):
         self.assertGreaterEqual(len(everything), 146)
         for rid, r in everything.items():
             if r["status"] == "superseded":
-                self.assertTrue([k for k, n in everything.items() if k.startswith(rid + "-") and n["status"] == "active"], rid)
+                self.assertTrue([k for k, n in everything.items() if k.startswith(rid + "-") and n["status"] != "superseded"], rid)
         self.assertEqual(everything["router-price-gemma-3-27b-cached-input"]["status"], "withdrawn")
         rows = {rid: r for rid, r in everything.items() if r["status"] == "active"}
-        self.assertGreaterEqual(len(rows), 115)
+        # 2026-12-29: OpenRouter no longer lists seven of the models at a standard price.
+        self.assertEqual(len(rows), 106)
+        self.assertEqual(rows["router-price-hy4-1-flash-input"]["value"], 0.035)
         self.assertEqual(everything["router-price-gpt-oss-120b-input"]["value"], 0.016)
         self.assertEqual(everything["router-price-gpt-oss-120b-output"]["value"], 0.06)
         self.assertEqual(everything["router-price-gemma-4-31b-output"]["source_url"], "https://openrouter.ai/google/gemma-4-31b-it")
